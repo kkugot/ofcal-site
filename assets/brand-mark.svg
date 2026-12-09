@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" role="img" aria-labelledby="brand-title">
+  <title id="brand-title">OF Calendar Sync</title>
+  <metadata>ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</metadata>
+  <style>@media (prefers-color-scheme: dark) { #brand-violet-high { stop-color: #DACEFF; } #brand-violet-mid { stop-color: #BEAAFA; } #brand-violet-low { stop-color: #9A83E8; } }</style>
+  <defs>
+    <linearGradient id="brand-violet" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21">
+      <stop id="brand-violet-high" offset="0" stop-color="#7955DF" />
+      <stop id="brand-violet-mid" offset=".52" stop-color="#5A2BD6" />
+      <stop id="brand-violet-low" offset="1" stop-color="#47229F" />
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#brand-violet)" stroke-width="2.596" stroke-linecap="round" stroke-linejoin="round" id="brand-mark">
+    <g id="ring">
+      <path id="main-arc" d="M21.5325247 14.7334071 A9.91668 9.91668 0 0 1 6.8295020 20.4620620" />
+      <path id="fade-1" d="M3.7377155 17.4840858 A9.91668 9.91668 0 0 1 2.8473842 8.1829112" />
+      <path id="fade-2" d="M5.3180845 4.6724802 A9.91668 9.91668 0 0 1 9.5671035 2.3863869" />
+      <path id="fade-3" d="M13.8579355 2.2589211 A9.91668 9.91668 0 0 1 16.5872388 3.2080843" />
+      <circle id="fade-dot" cx="19.8730744" cy="5.9704692" r="1.2980000" fill="url(#brand-violet)" stroke="none" />
+    </g>
+    <path id="check" d="M16.48 9 L10.32 14.5 L7.52 12" />
+  </g>
+</svg>
