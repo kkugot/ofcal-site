@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a problem with OF Calendar Sync.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open OF Calendar Sync
+        2. Change a task or calendar event
+        3. Run sync
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: OF Calendar Sync version and build
+      description: Find these in About & Support.
+      placeholder: "For example, 0.13.20 (54)"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      placeholder: "For example, macOS 26.2"
+    validations:
+      required: true
+  - type: input
+    id: omnifocus-version
+    attributes:
+      label: OmniFocus version
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details
+      description: Add relevant screenshots or diagnostics. Remove private task and calendar details before sharing.
