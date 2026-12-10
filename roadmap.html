@@ -8,8 +8,10 @@
   <title>Roadmap · OF Calendar Sync</title>
   <link rel="icon" href="assets/app-icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
+  <meta name="color-scheme" content="light dark">
+  <script src="assets/site-theme.js"></script>
   <link rel="stylesheet" href="assets/site-type.css">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261210">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,10 +19,25 @@
     <div class="wrap">
       <a class="wordmark" href="index.html"><img src="assets/brand-wordmark.svg" width="163" height="32" alt="OF Calendar Sync"></a>
       <nav class="site-nav" aria-label="Site">
+        <a href="index.html#use-cases">Use cases</a>
         <a href="index.html#demo">Demos</a>
         <a href="index.html#features">Features</a>
         <a href="index.html#requirements">Requirements</a>
       </nav>
+      <fieldset class="theme-picker" id="site-theme" aria-label="Site theme" hidden>
+        <label title="System theme">
+          <input type="radio" name="site-theme" value="system" aria-label="System theme" checked>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        </label>
+        <label title="Light theme">
+          <input type="radio" name="site-theme" value="light" aria-label="Light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </label>
+        <label title="Dark theme">
+          <input type="radio" name="site-theme" value="dark" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
+        </label>
+      </fieldset>
     </div>
   </header>
 
@@ -36,13 +53,13 @@
     <section id="preview-features" class="roadmap-section section-space" aria-labelledby="preview-heading">
       <div class="wrap editorial-split">
         <div class="section-intro">
-          <h2 id="preview-heading">Demonstrated in the preview.</h2>
+          <h2 id="preview-heading">Shown in the preview.</h2>
           <p class="muted">Choose a workflow to watch its demo. Each badge shows the minimum planned edition. Pro includes Plus.</p>
           <p class="roadmap-link"><a href="index.html#features">Compare the editions</a></p>
         </div>
         <dl class="matrix">
-          <div><dt><a href="index.html#video-plan">Create blocks from planned tasks</a></dt><dd><span class="edition-badge edition-badge--free">Forever Free</span></dd></div>
-          <div><dt><a href="index.html#video-open">Open a task from Calendar</a></dt><dd><span class="edition-badge edition-badge--free">Forever Free</span></dd></div>
+          <div><dt><a href="index.html#video-plan">Create blocks from planned tasks</a></dt><dd><span class="edition-badge edition-badge--free">Free</span></dd></div>
+          <div><dt><a href="index.html#video-open">Open a task from Calendar</a></dt><dd><span class="edition-badge edition-badge--free">Free</span></dd></div>
           <div><dt><a href="index.html#video-move">Sync changes to a calendar block</a></dt><dd><span class="edition-badge edition-badge--plus">Plus</span></dd></div>
           <div><dt><a href="index.html#video-drag">Set Planned Date and block length after dragging a task into Calendar</a></dt><dd><span class="edition-badge edition-badge--plus">Plus</span></dd></div>
           <div><dt><a href="index.html#video-complete">Complete or reopen a task</a></dt><dd><span class="edition-badge edition-badge--plus">Plus</span></dd></div>
@@ -60,8 +77,8 @@
           <p class="muted">Badges show the minimum edition planned for each feature.</p>
         </div>
         <dl class="matrix">
-          <div><dt>Deadline markers and alerts for flagged tasks</dt><dd><span class="edition-badge edition-badge--free">Forever Free</span></dd></div>
-          <div><dt>End blocks at the deadline when there’s no Planned Date</dt><dd><span class="edition-badge edition-badge--free">Forever Free</span></dd></div>
+          <div><dt>Deadline markers and alerts for flagged tasks</dt><dd><span class="edition-badge edition-badge--free">Free</span></dd></div>
+          <div><dt>End blocks at the deadline when there’s no Planned Date</dt><dd><span class="edition-badge edition-badge--free">Free</span></dd></div>
           <div><dt>Find free time before a task’s deadline</dt><dd><span class="edition-badge edition-badge--pro">Pro</span></dd></div>
           <div><dt>Send selected Apple Reminders lists to OmniFocus projects</dt><dd><span class="edition-badge edition-badge--pro">Pro</span></dd></div>
         </dl>
@@ -89,13 +106,26 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <p class="meta">OF Calendar Sync · Development preview</p>
-      <nav class="footer-nav" aria-label="More about OF Calendar Sync">
-        <a href="https://github.com/kkugot/ofcal-site/issues/new/choose">Report an issue</a>
-        <a href="index.html#compare">Compare alternatives</a>
-        <a href="index.html#requirements">Requirements</a>
-        <a href="index.html">Overview</a>
-      </nav>
+      <section class="footer-author" aria-labelledby="author-heading">
+        <h2 id="author-heading" class="footer-heading">About the author</h2>
+        <p>Kostia Kugot is a software engineer and engineering leader. He built OF Calendar Sync to put planned tasks and meetings in the same calendar.</p>
+        <p><a href="https://www.linkedin.com/in/kkugot/">Kostia on LinkedIn</a></p>
+      </section>
+      <div>
+        <h2 class="footer-heading" id="footer-links-heading">Project links</h2>
+        <nav class="footer-nav" aria-labelledby="footer-links-heading">
+          <a href="index.html">Overview</a>
+          <a href="index.html#screenshots">App screenshots</a>
+          <a href="index.html#compare">Compare alternatives</a>
+          <a href="index.html#requirements">Requirements</a>
+          <a href="https://github.com/kkugot/ofcal-site/issues/new/choose">Report an issue</a>
+        </nav>
+      </div>
+      <div class="footer-roadmap">
+        <a class="footer-heading" href="roadmap.html" aria-current="page">Roadmap</a>
+        <p>Planned features and release status.</p>
+      </div>
+      <p class="meta footer-status">OF Calendar Sync · Development preview</p>
     </div>
   </footer>
 </body>

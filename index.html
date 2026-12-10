@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://ofcal.app/">
-  <meta name="description" content="Put planned OmniFocus tasks on your Apple Calendar. Free core sync for Mac, with optional advanced workflows in development.">
+  <meta name="description" content="Time-block your day by turning planned OmniFocus tasks into events in Apple Calendar. Free core sync for Mac.">
   <title>OF Calendar Sync · OmniFocus tasks in Apple Calendar</title>
   <link rel="icon" href="assets/app-icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
+  <meta name="color-scheme" content="light dark">
+  <script src="assets/site-theme.js"></script>
   <link rel="stylesheet" href="assets/site-type.css">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261210">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,10 +19,25 @@
     <div class="wrap">
       <a class="wordmark" href="#top"><img src="assets/brand-wordmark.svg" width="163" height="32" alt="OF Calendar Sync"></a>
       <nav class="site-nav" aria-label="Site">
+        <a href="#use-cases">Use cases</a>
         <a href="#demo">Demos</a>
         <a href="#features">Features</a>
         <a href="#requirements">Requirements</a>
       </nav>
+      <fieldset class="theme-picker" id="site-theme" aria-label="Site theme" hidden>
+        <label title="System theme">
+          <input type="radio" name="site-theme" value="system" aria-label="System theme" checked>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        </label>
+        <label title="Light theme">
+          <input type="radio" name="site-theme" value="light" aria-label="Light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </label>
+        <label title="Dark theme">
+          <input type="radio" name="site-theme" value="dark" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
+        </label>
+      </fieldset>
     </div>
   </header>
 
@@ -28,7 +45,7 @@
     <section class="hero wrap" aria-labelledby="headline">
       <div>
         <h1 id="headline">Make time for OmniFocus tasks.</h1>
-        <p class="lead muted">See planned tasks beside your meetings in Apple Calendar.</p>
+        <p class="lead muted">Turn planned tasks into time blocks alongside your meetings in Apple Calendar.</p>
         <div class="hero-actions">
           <a class="button" href="#demo-planning"><span class="button-play" aria-hidden="true"></span>Watch the demos</a>
           <a class="release-link" href="roadmap.html#release-heading">Release status</a>
@@ -66,6 +83,86 @@
           <p>Free covers the everyday workflow: turn planned OmniFocus tasks into time blocks in <strong>one Apple Calendar calendar</strong> you choose.</p>
           <p>Calendar writeback is planned for Plus. Batch planning and multi-calendar routing are planned for Pro.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="use-cases" class="use-cases section-space" aria-labelledby="use-cases-heading">
+      <div class="wrap stack">
+        <h2 id="use-cases-heading">Use cases</h2>
+
+        <div class="editorial-split day-planning">
+          <div class="stack">
+            <h3>Time-block your day</h3>
+            <p>Give each task a start time and a duration. Keep work and personal blocks on separate calendars and view them together with your meetings.</p>
+            <ol>
+              <li>Set <strong>Work Tasks</strong> as the default calendar. Use a perspective rule for <strong>Personal Tasks</strong>.</li>
+              <li>Select several tasks in OmniFocus and choose <strong>Add to Calendar</strong>. Check the start times and durations against your meetings.</li>
+              <li>Choose <strong>Schedule &amp; Sync</strong>, then show all three calendars in the same day view.</li>
+            </ol>
+            <p class="meta">Batch planning and routing across calendars require Pro.</p>
+            <div class="use-case-links">
+              <a href="#video-batch">Watch batch planning</a>
+              <a href="#video-perspective">Watch calendar routing</a>
+            </div>
+          </div>
+
+          <figure class="example-day" aria-labelledby="example-day-title">
+            <div class="calendar-heading">
+              <strong id="example-day-title">Example morning in Apple Calendar</strong>
+            </div>
+            <fieldset class="example-calendars">
+              <legend>Show task calendars</legend>
+              <label><input id="show-work-tasks" type="checkbox" checked> Work Tasks</label>
+              <label><input id="show-personal-tasks" type="checkbox" checked> Personal Tasks</label>
+            </fieldset>
+            <ul class="calendar-entries">
+              <li>
+                <time datetime="09:30">09:30</time>
+                <div>Team check-in <small>Meetings · 30 min</small></div>
+              </li>
+              <li class="example-work">
+                <time datetime="10:00">10:00</time>
+                <div class="synced-task">Draft project brief <small>Work Tasks · 45 min</small></div>
+              </li>
+              <li class="example-work">
+                <time datetime="10:45">10:45</time>
+                <div class="synced-task">Review the launch plan <small>Work Tasks · 30 min</small></div>
+              </li>
+              <li class="example-personal">
+                <time datetime="11:15">11:15</time>
+                <div class="synced-task">Book a dentist appointment <small>Personal Tasks · 15 min</small></div>
+              </li>
+              <li>
+                <time datetime="11:30">11:30</time>
+                <div>Client call <small>Meetings · 30 min</small></div>
+              </li>
+            </ul>
+          </figure>
+        </div>
+
+        <ul class="use-case-list">
+          <li class="editorial-split">
+            <h3>Replan when a meeting moves</h3>
+            <div>
+              <p>Drag or resize a linked task block in Apple Calendar. On the next sync, OmniFocus picks up the new start time or duration. Available in Plus and Pro.</p>
+              <p><a href="#video-move">Watch a time block move</a></p>
+            </div>
+          </li>
+          <li class="editorial-split">
+            <h3>Act on tasks from your calendar</h3>
+            <div>
+              <p>Open the linked OmniFocus task from its event. With Plus or Pro, you can configure <strong>Join</strong> to complete or reopen the task from Calendar.</p>
+              <p><a href="#video-complete">Watch a task get completed</a></p>
+            </div>
+          </li>
+          <li class="editorial-split">
+            <h3>Capture a task while planning</h3>
+            <div>
+              <p>Put a new timed block on your designated intake calendar. Pro can turn eligible events into linked OmniFocus Inbox tasks on sync.</p>
+              <p><a href="#video-import">Watch an event go to Inbox</a></p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -271,6 +368,101 @@
       </div>
     </section>
 
+    <section id="screenshots" class="screenshots-section section-space" aria-labelledby="screenshots-heading">
+      <div class="wrap stack">
+        <h2 id="screenshots-heading">A look at the Mac app.</h2>
+        <p class="meta">Follow the four setup steps, then see the dashboard and settings. Screenshots from the 0.13.23 preview with sample data. Select an image to view it full size.</p>
+        <div class="screenshot-controls" hidden>
+          <button type="button" class="screenshot-button" id="screenshot-previous">Previous</button>
+          <button type="button" class="screenshot-button" id="screenshot-next">Next</button>
+          <output class="meta" id="screenshot-status" aria-live="polite"></output>
+        </div>
+        <div class="screenshot-slides stack">
+          <figure data-slide-title="Connect OmniFocus">
+            <a class="screenshot-frame" href="assets/screenshots/connect-0.13.23.webp" aria-label="View Connect OmniFocus screenshot at full size">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/connect-0.13.23-dark.webp">
+                <img src="assets/screenshots/connect-0.13.23.webp" width="1880" height="1640" loading="lazy" decoding="async" alt="Connect OmniFocus in OF Calendar Sync">
+              </picture>
+            </a>
+            <figcaption>Connect OmniFocus to load your folders and perspectives.</figcaption>
+          </figure>
+          <figure data-slide-title="Allow Calendar access">
+            <a class="screenshot-frame" href="assets/screenshots/calendar-access-0.13.23.webp" aria-label="View Allow Calendar access screenshot at full size">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/calendar-access-0.13.23-dark.webp">
+                <img src="assets/screenshots/calendar-access-0.13.23.webp" width="1880" height="1640" loading="lazy" decoding="async" alt="Allow Calendar access in OF Calendar Sync">
+              </picture>
+            </a>
+            <figcaption>Grant Calendar access so the app can work with linked events in the calendars you choose.</figcaption>
+          </figure>
+          <figure data-slide-title="Choose a calendar">
+            <a class="screenshot-frame" href="assets/screenshots/choose-calendar-0.13.23.webp" aria-label="View Choose a calendar screenshot at full size">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/choose-calendar-0.13.23-dark.webp">
+                <img src="assets/screenshots/choose-calendar-0.13.23.webp" width="1880" height="1640" loading="lazy" decoding="async" alt="Choose a calendar in OF Calendar Sync">
+              </picture>
+            </a>
+            <figcaption>Choose the default destination for planned tasks that have no matching routing rule.</figcaption>
+          </figure>
+          <figure data-slide-title="Review the first sync">
+            <a class="screenshot-frame" href="assets/screenshots/review-0.13.23.webp" aria-label="View Review the first sync screenshot at full size">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/review-0.13.23-dark.webp">
+                <img src="assets/screenshots/review-0.13.23.webp" width="1880" height="1640" loading="lazy" decoding="async" alt="Review the first sync in OF Calendar Sync">
+              </picture>
+            </a>
+            <figcaption>Review the destination and date range before choosing Start Sync.</figcaption>
+          </figure>
+          <figure data-slide-title="Overview after setup">
+            <a class="screenshot-frame" href="assets/screenshots/overview-0.13.23.webp" aria-label="View Overview after setup screenshot at full size">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/overview-0.13.23-dark.webp">
+                <img src="assets/screenshots/overview-0.13.23.webp" width="1880" height="1640" loading="lazy" decoding="async" alt="Overview after setup in OF Calendar Sync">
+              </picture>
+            </a>
+            <figcaption>All four required setup steps are complete. Overview shows sync status, recent results, and activity.</figcaption>
+          </figure>
+          <figure data-slide-title="Task settings">
+            <a class="screenshot-frame" href="assets/screenshots/tasks-0.13.23.webp" aria-label="View Task settings screenshot at full size">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/tasks-0.13.23-dark.webp">
+                <img src="assets/screenshots/tasks-0.13.23.webp" width="1880" height="1640" loading="lazy" decoding="async" alt="Task settings in OF Calendar Sync">
+              </picture>
+            </a>
+            <figcaption>Set the planned task date range and a default duration for tasks without an estimate.</figcaption>
+          </figure>
+          <figure data-slide-title="Calendar settings">
+            <a class="screenshot-frame" href="assets/screenshots/calendars-0.13.23.webp" aria-label="View Calendar settings screenshot at full size">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/calendars-0.13.23-dark.webp">
+                <img src="assets/screenshots/calendars-0.13.23.webp" width="1880" height="1640" loading="lazy" decoding="async" alt="Calendar settings in OF Calendar Sync">
+              </picture>
+            </a>
+            <figcaption>Choose the default calendar, configure routing rules, or send new events to the OmniFocus Inbox.</figcaption>
+          </figure>
+          <figure data-slide-title="Calendar event settings">
+            <a class="screenshot-frame" href="assets/screenshots/calendar-events-0.13.23.webp" aria-label="View Calendar event settings screenshot at full size">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/calendar-events-0.13.23-dark.webp">
+                <img src="assets/screenshots/calendar-events-0.13.23.webp" width="1880" height="1640" loading="lazy" decoding="async" alt="Calendar event settings in OF Calendar Sync">
+              </picture>
+            </a>
+            <figcaption>Set event title prefixes, choose what Join does, and review how edits to linked events sync back.</figcaption>
+          </figure>
+          <figure data-slide-title="App icon appearances">
+            <a class="screenshot-frame" href="assets/screenshots/icon-appearances.webp" aria-label="View all four macOS app icon appearances at full size">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/icon-appearances-dark.webp">
+                <img src="assets/screenshots/icon-appearances.webp" width="1880" height="1640" loading="lazy" decoding="async" alt="OF Calendar Sync app icon in Default, Dark, Clear, and Tinted appearances">
+              </picture>
+            </a>
+            <figcaption>The app icon follows the macOS icon appearance. Shown here in Default, Dark, Clear, and Tinted.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section id="performance" class="section-space" aria-labelledby="performance-heading">
       <div class="wrap editorial-split">
         <h2 id="performance-heading">How quickly do linked tasks update?</h2>
@@ -280,20 +472,20 @@
               <thead>
                 <tr>
                   <th scope="col">Tasks</th>
-                  <th scope="col">OmniFocus to Calendar</th>
-                  <th scope="col">Calendar to OmniFocus</th>
+                  <th scope="col">OmniFocus to Calendar (ms)</th>
+                  <th scope="col">Calendar to OmniFocus (ms)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">1 task</th>
-                  <td><strong>≈500 ms</strong></td>
-                  <td><strong>≈100 ms</strong></td>
+                  <td>≈500</td>
+                  <td>≈100</td>
                 </tr>
                 <tr>
                   <th scope="row">10 tasks</th>
-                  <td>≈750 ms</td>
-                  <td>≈200 ms</td>
+                  <td>≈750</td>
+                  <td>≈200</td>
                 </tr>
               </tbody>
             </table>
@@ -353,17 +545,15 @@
                 <td>
                   <div class="edition-pricing">
                     <fieldset class="pro-billing" aria-label="Pro billing period">
+                      <div class="pro-rate">
+                        <p class="edition-price billing-yearly" id="pro-yearly-rate"><strong>$60</strong> billed yearly</p>
+                        <p class="edition-price billing-monthly" id="pro-monthly-rate"><strong>$7</strong> billed monthly</p>
+                      </div>
                       <div class="billing-options">
                         <label><input type="radio" name="pro-billing" value="monthly" aria-describedby="pro-monthly-rate">Monthly</label>
-                        <label><input type="radio" name="pro-billing" value="yearly" aria-describedby="pro-yearly-rate" checked>Yearly <span class="billing-savings">Save $24 (29%)</span></label>
+                        <label><input type="radio" name="pro-billing" value="yearly" aria-describedby="pro-yearly-rate" checked>Yearly</label>
                       </div>
-                      <div class="billing-yearly" id="pro-yearly-rate">
-                        <p class="edition-price"><strong>$60</strong> billed once per year</p>
-                        <p class="meta">Equivalent to $5 per month. Save $24 (29%) compared with monthly billing over 12 months.</p>
-                      </div>
-                      <div class="billing-monthly" id="pro-monthly-rate">
-                        <p class="edition-price"><strong>$7</strong> billed monthly</p>
-                      </div>
+                      <p class="meta billing-yearly">Equivalent to $5 per month. Save $24 (29%) compared with 12 monthly payments.</p>
                     </fieldset>
                     <p class="meta">Includes Plus and Pro updates while your subscription is active.</p>
                   </div>
@@ -390,47 +580,49 @@
           <h2 id="comparison">Compare ways to put tasks on your calendar.</h2>
           <p class="muted">See how each option turns OmniFocus tasks into calendar blocks and handles changes.</p>
         </div>
-        <p class="meta scroll-hint">Scroll the table sideways to see every column.</p>
-        <div class="table-region" role="region" aria-label="Comparison table" tabindex="0">
-          <table aria-describedby="timing-note">
-            <thead>
-              <tr>
-                <th scope="col">Option</th>
-                <th scope="col">How the block appears</th>
-                <th scope="col">Changes back to OmniFocus</th>
-                <th scope="col">When it runs</th>
+        <div class="table-region comparison-options">
+          <table role="table" aria-labelledby="comparison" aria-describedby="timing-note">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Option</th>
+                <th scope="col" role="columnheader">How the block appears</th>
+                <th scope="col" role="columnheader">Changes back to OmniFocus</th>
+                <th scope="col" role="columnheader">When it runs</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <th scope="row">OF Calendar Sync<small class="meta"><br>Native Mac app</small></th>
-                <td>Planned Date sets the start. Estimated Duration sets the length in Apple Calendar.</td>
-                <td>Calendar moves and resizes update the task at sync, starting with the planned Plus edition.</td>
-                <td>Use <strong>Sync Now</strong>, press <kbd>⌘S</kbd> in OmniFocus (requires Accessibility access), or choose <strong>Schedule &amp; Sync</strong> with the optional OmniFocus plug-in. <small>Background sync runs every 15 minutes by default while the app is open.</small></td>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <img class="comparison-app-icon" src="assets/app-icon.png" width="40" height="40" alt="">
+                  OF Calendar Sync<small class="meta"><br>Native Mac app</small>
+                </th>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Planned Date sets the start. Estimated Duration sets the length in Apple Calendar.</td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>Plus and Pro sync moves and resizes of linked blocks back to OmniFocus. <small>In local tests, the median for one eligible edit was <a href="#performance">≈100 ms from sync start</a>.</small></td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Press <kbd>⌘S</kbd> in OmniFocus (requires Accessibility access), use <strong>Sync Now</strong>, or choose <strong>Schedule &amp; Sync</strong> in the optional OmniFocus plug-in. <small>The app also checks both sides every 15 minutes by default while open. Sync triggered by Calendar change notifications is planned.</small></td>
               </tr>
-              <tr>
-                <th scope="row"><a href="https://github.com/willjasen/omnifocus-tasks-to-calendar">willjasen's script</a><small class="meta"><br>AppleScript</small></th>
-                <td>Routes tagged tasks to Apple Calendar. Due Date or Planned Date sets the end of the block. <small><a href="https://raw.githubusercontent.com/willjasen/omnifocus-tasks-to-calendar/main/omnifocus_tasks_to_calendar.scpt">View source</a></small></td>
-                <td>One-way export to Calendar in the reviewed source.</td>
-                <td>Manual or scheduled with launchd. <a href="https://github.com/willjasen/omnifocus-tasks-to-calendar/blob/main/omnifocus_tasks_to_calendar.plist">Included schedule</a> runs hourly.</td>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="https://github.com/willjasen/omnifocus-tasks-to-calendar">willjasen's script</a><small class="meta"><br>AppleScript</small></th>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Routes tagged tasks to Apple Calendar. Due Date or Planned Date sets the end of the block. <small><a href="https://raw.githubusercontent.com/willjasen/omnifocus-tasks-to-calendar/main/omnifocus_tasks_to_calendar.scpt">View source</a></small></td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>One-way export to Calendar in the reviewed source.</td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Manual or scheduled with launchd. <a href="https://github.com/willjasen/omnifocus-tasks-to-calendar/blob/main/omnifocus_tasks_to_calendar.plist">Included schedule</a> runs hourly.</td>
               </tr>
-              <tr>
-                <th scope="row"><a href="https://discourse.omnigroup.com/t/sync-calendar-by-planned-date/71288">Apple Shortcuts</a><small class="meta"><br>Community shortcut</small></th>
-                <td>Creates Calendar blocks from OmniFocus Planned Date and Estimated Duration.</td>
-                <td>One-way export in the published shortcut.</td>
-                <td>Run the shortcut.</td>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="https://discourse.omnigroup.com/t/sync-calendar-by-planned-date/71288">Apple Shortcuts</a><small class="meta"><br>Community shortcut</small></th>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Creates Calendar blocks from OmniFocus Planned Date and Estimated Duration.</td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>One-way export in the published shortcut.</td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Run the shortcut.</td>
               </tr>
-              <tr>
-                <th scope="row"><a href="https://flexibits.com/fantastical/releasenotes">Fantastical</a><small class="meta"><br>Calendar app</small></th>
-                <td>Drag a task into Fantastical to create an event with a link back to OmniFocus.</td>
-                <td>Writeback unconfirmed in reviewed documentation.</td>
-                <td>Event creation on manual drag.</td>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="https://flexibits.com/fantastical/releasenotes">Fantastical</a><small class="meta"><br>Calendar app</small></th>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Drag a task into Fantastical to create an event with a link back to OmniFocus.</td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>Writeback unconfirmed in reviewed documentation.</td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Event creation on manual drag.</td>
               </tr>
-              <tr>
-                <th scope="row"><a href="https://rosemaryorchard.com/blog/using-keyboard-maestro-to-create-an-always-up-to-date-task-calendar-from-my-omnifocus/">Keyboard Maestro</a><small class="meta"><br>Rosemary Orchard's macro</small></th>
-                <td>Exports unfinished tasks with a Due Date to a dedicated Apple Calendar calendar.</td>
-                <td>One-way export in the published macro.</td>
-                <td>Hourly in the published example. Schedule can be changed.</td>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="https://rosemaryorchard.com/blog/using-keyboard-maestro-to-create-an-always-up-to-date-task-calendar-from-my-omnifocus/">Keyboard Maestro</a><small class="meta"><br>Rosemary Orchard's macro</small></th>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Exports unfinished tasks with a Due Date to a dedicated Apple Calendar calendar.</td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>One-way export in the published macro.</td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Hourly in the published example. Schedule can be changed.</td>
               </tr>
             </tbody>
           </table>
@@ -464,6 +656,19 @@
               <p>You choose the time. The app turns that plan into a calendar block.</p>
             </div>
           </details>
+          <details id="apple-reminders">
+            <summary>Does OF Calendar Sync support Apple Reminders?</summary>
+            <div class="details-body">
+              <p>Apple Reminders integration is currently unavailable. Showing synced tasks as reminders would require a separate Reminders list for each destination calendar to keep tasks grouped the same way. Apple Calendar shows dated reminders under Scheduled Reminders.</p>
+              <p>Time blocking needs a start and an end. Calendar events are widely supported across platforms, while only some calendar apps show reminders alongside events. Apple Calendar shows when a reminder is due but gives it no duration. OF Calendar Sync creates events from a task’s Planned Date and Estimated Duration so you can reserve time for the work.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I download it?</summary>
+            <div class="details-body">
+              <p>The public Mac build is pending. See the <a href="roadmap.html#release-heading">release checks</a>.</p>
+            </div>
+          </details>
           <details>
             <summary>Will the free version be restricted or put behind a paywall?</summary>
             <div class="details-body">
@@ -476,12 +681,6 @@
               <p>I built OF Calendar Sync for my own workflow and use it myself. Even if nobody else needs it, I will continue using it.</p>
             </div>
           </details>
-          <details>
-            <summary>Can I download it?</summary>
-            <div class="details-body">
-              <p>The public Mac build is pending. See the <a href="roadmap.html#release-heading">release checks</a>.</p>
-            </div>
-          </details>
         </div>
       </div>
     </section>
@@ -490,28 +689,92 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <p class="meta">OF Calendar Sync · Development preview</p>
-      <nav class="footer-nav" aria-label="More about OF Calendar Sync">
-        <a href="https://github.com/kkugot/ofcal-site/issues/new/choose">Report an issue</a>
-        <a href="#compare">Compare alternatives</a>
-        <a href="#requirements">Requirements</a>
-        <a href="roadmap.html">Roadmap</a>
-      </nav>
+      <section class="footer-author" aria-labelledby="author-heading">
+        <h2 id="author-heading" class="footer-heading">About the author</h2>
+        <p>Kostia Kugot is a software engineer and engineering leader. He built OF Calendar Sync to put planned tasks and meetings in the same calendar.</p>
+        <p><a href="https://www.linkedin.com/in/kkugot/">Kostia on LinkedIn</a></p>
+      </section>
+      <div>
+        <h2 class="footer-heading" id="footer-links-heading">Project links</h2>
+        <nav class="footer-nav" aria-labelledby="footer-links-heading">
+          <a href="#screenshots">App screenshots</a>
+          <a href="#compare">Compare alternatives</a>
+          <a href="#requirements">Requirements</a>
+          <a href="https://github.com/kkugot/ofcal-site/issues/new/choose">Report an issue</a>
+        </nav>
+      </div>
+      <div class="footer-roadmap">
+        <a class="footer-heading" href="roadmap.html">Roadmap</a>
+        <p>Planned features and release status.</p>
+      </div>
+      <p class="meta footer-status">OF Calendar Sync · Development preview</p>
     </div>
   </footer>
 
   <script>
+    const screenshotSlides = Array.from(document.querySelectorAll('.screenshot-slides figure'));
+    const screenshotStatus = document.getElementById('screenshot-status');
+    let activeScreenshot = 0;
+
+    function showScreenshot(index) {
+      activeScreenshot = (index + screenshotSlides.length) % screenshotSlides.length;
+      screenshotSlides.forEach((slide, position) => {
+        slide.hidden = position !== activeScreenshot;
+      });
+      const {slideTitle} = screenshotSlides[activeScreenshot].dataset;
+      screenshotStatus.textContent = `${slideTitle} · ${activeScreenshot + 1} of ${screenshotSlides.length}`;
+    }
+
+    document.getElementById('screenshot-previous').addEventListener('click', () => showScreenshot(activeScreenshot - 1));
+    document.getElementById('screenshot-next').addEventListener('click', () => showScreenshot(activeScreenshot + 1));
+    showScreenshot(0);
+    document.querySelector('.screenshot-controls').hidden = false;
+
     function loadPoster(video) {
       if (!video.hasAttribute('poster')) video.poster = video.dataset.poster;
     }
 
-    const posterObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-      entries.forEach(({target, isIntersecting}) => {
-        if (!isIntersecting || target.closest('[hidden]')) return;
-        loadPoster(target);
-        posterObserver.unobserve(target);
+    const demoVideos = Array.from(document.querySelectorAll('.demo-video video'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const manuallyPaused = new WeakSet();
+    const intersections = new Map();
+    const autoplayThreshold = 0.6;
+    let resumeVideo;
+
+    function playDemo(video) {
+      if (document.hidden || video.closest('[hidden]')) return;
+      demoVideos.forEach(otherVideo => {
+        if (otherVideo !== video && !otherVideo.paused) otherVideo.pause();
       });
-    }) : null;
+      video.play().catch(() => {
+        // The browser may block autoplay. The playback button remains available.
+      });
+    }
+
+    function canAutoplay({target, isIntersecting, intersectionRatio}) {
+      return isIntersecting && intersectionRatio >= autoplayThreshold
+        && !target.closest('[hidden]') && target.paused && !target.ended
+        && !manuallyPaused.has(target);
+    }
+
+    function autoplayDemo(entries) {
+      if (document.hidden || reducedMotion.matches) return;
+      const entry = entries.find(canAutoplay);
+      if (entry) playDemo(entry.target);
+    }
+
+    const demoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const {target, isIntersecting} = entry;
+        intersections.set(target, entry);
+        if (isIntersecting && !target.closest('[hidden]')) {
+          loadPoster(target);
+        } else if (!target.paused) {
+          target.pause();
+        }
+      });
+      autoplayDemo(entries);
+    }, {threshold: [0, autoplayThreshold]}) : null;
 
     document.querySelectorAll('.demo-tabs').forEach(tabList => {
       const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
@@ -527,7 +790,7 @@
           panels[position].hidden = !selected;
           if (!selected) videos[position].pause();
         });
-        if (showPoster || !posterObserver) loadPoster(videos[index]);
+        if (showPoster || !demoObserver) loadPoster(videos[index]);
       }
 
       function selectLinkedDemo() {
@@ -544,7 +807,6 @@
         panels[index].setAttribute('role', 'tabpanel');
         panels[index].setAttribute('aria-labelledby', tab.id);
         panels[index].tabIndex = 0;
-        posterObserver?.observe(videos[index]);
         tab.addEventListener('click', () => selectDemo(index, true));
         tab.addEventListener('keydown', event => {
           const nextByKey = {
@@ -566,13 +828,49 @@
       tabList.hidden = false;
     });
 
-    const demoVideos = document.querySelectorAll('.demo-video video');
     demoVideos.forEach(video => {
-      video.addEventListener('play', () => {
-        demoVideos.forEach(otherVideo => {
-          if (otherVideo !== video) otherVideo.pause();
-        });
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'demo-playback';
+      const title = video.getAttribute('aria-label');
+
+      function updatePlaybackButton() {
+        const action = video.ended ? 'Replay' : video.paused ? 'Play' : 'Pause';
+        button.textContent = action;
+        button.setAttribute('aria-label', `${action} ${title}`);
+      }
+
+      button.addEventListener('click', () => {
+        if (video.paused || video.ended) {
+          manuallyPaused.delete(video);
+          playDemo(video);
+        } else {
+          manuallyPaused.add(video);
+          video.pause();
+        }
       });
+      ['play', 'pause', 'ended'].forEach(event => video.addEventListener(event, updatePlaybackButton));
+      updatePlaybackButton();
+      video.after(button);
+      video.controls = false;
+      video.muted = true;
+      demoObserver?.observe(video);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        resumeVideo = demoVideos.find(video => !video.paused && !video.ended);
+        resumeVideo?.pause();
+        return;
+      }
+
+      if (!reducedMotion.matches && resumeVideo && intersections.get(resumeVideo)?.isIntersecting
+          && !resumeVideo.closest('[hidden]') && !manuallyPaused.has(resumeVideo)) {
+        playDemo(resumeVideo);
+      } else {
+        autoplayDemo(Array.from(intersections.values()));
+      }
+      resumeVideo = undefined;
     });
   </script>
 </body>
