@@ -301,6 +301,7 @@ footer { border-block-start: 1px solid var(--line); }
 .day-planning ol li + li { margin-block-start: .45rem; }
 .use-case-links { display: flex; flex-wrap: wrap; gap: .55rem 1.2rem; }
 .example-day {
+  --personal-accent: light-dark(#1d5da8, #8bc2ff);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
@@ -324,7 +325,12 @@ footer { border-block-start: 1px solid var(--line); }
   cursor: pointer;
 }
 .example-calendars input { margin: 0; accent-color: var(--accent); }
+.example-calendars #show-personal-tasks { accent-color: var(--personal-accent); }
 .example-day .calendar-entries { padding-block-end: .85rem; }
+.example-day .example-personal .synced-task {
+  color: light-dark(#17477c, #d6eaff);
+  background: light-dark(#e6f0fc, #172e4b);
+}
 .example-day .calendar-entries small { display: block; margin-block-start: .15rem; font-size: .8125rem; font-weight: 520; }
 .example-day:has(#show-work-tasks:not(:checked)) .example-work,
 .example-day:has(#show-personal-tasks:not(:checked)) .example-personal { display: none; }
