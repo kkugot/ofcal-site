@@ -11,7 +11,7 @@
   <meta name="color-scheme" content="light dark">
   <script src="assets/site-theme.js"></script>
   <link rel="stylesheet" href="assets/site-type.css">
-  <link rel="stylesheet" href="assets/site.css?v=20261211">
+  <link rel="stylesheet" href="assets/site.css?v=20261211.3">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -829,15 +829,39 @@
       tabList.hidden = false;
     });
 
+    /* Lucide play, pause and rotate-ccw icons, ISC License
+    Copyright (c) 2026 Lucide Icons and Contributors
+
+    Permission to use, copy, modify, and/or distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. */
+    const playbackIcons = {
+      Play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />',
+      Pause: '<rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" />',
+      Replay: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />'
+    };
+
     demoVideos.forEach(video => {
+      const frame = document.createElement('div');
+      frame.className = 'demo-video-frame';
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'demo-playback';
+      button.innerHTML = '<svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>';
+      const icon = button.firstElementChild;
       const title = video.getAttribute('aria-label');
 
       function updatePlaybackButton() {
         const action = video.ended ? 'Replay' : video.paused ? 'Play' : 'Pause';
-        button.textContent = action;
+        icon.innerHTML = playbackIcons[action];
         button.setAttribute('aria-label', `${action} ${title}`);
       }
 
@@ -852,7 +876,8 @@
       });
       ['play', 'pause', 'ended'].forEach(event => video.addEventListener(event, updatePlaybackButton));
       updatePlaybackButton();
-      video.after(button);
+      video.before(frame);
+      frame.append(video, button);
       video.controls = false;
       video.muted = true;
       demoObserver?.observe(video);
