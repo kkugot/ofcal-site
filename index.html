@@ -45,7 +45,7 @@
     <section class="hero wrap" aria-labelledby="headline">
       <div>
         <h1 id="headline">Make time for OmniFocus tasks.</h1>
-        <p class="lead muted">Turn planned tasks into time blocks alongside your meetings in Apple Calendar.</p>
+        <p class="lead muted">Turn planned OmniFocus tasks into time blocks alongside your meetings. Complete them from Apple Calendar.</p>
         <div class="hero-actions">
           <a class="button" href="#demo-planning"><span class="button-play" aria-hidden="true"></span>Watch the demos</a>
           <a class="release-link" href="roadmap.html#release-heading">Release status</a>
@@ -80,8 +80,8 @@
       <div class="wrap editorial-split">
         <h2 id="free-heading">Core sync is forever free.</h2>
         <div>
-          <p>Free covers the everyday workflow: turn planned OmniFocus tasks into time blocks in <strong>one Apple Calendar calendar</strong> you choose.</p>
-          <p>Calendar writeback is planned for Plus. Batch planning and multi-calendar routing are planned for Pro.</p>
+          <p>Free syncs planned OmniFocus tasks to <strong>one calendar</strong> you choose. Complete or reopen a linked task from its Calendar event.</p>
+          <p>Schedule and note updates from Calendar are planned for Plus. Batch planning and multi-calendar routing are planned for Pro.</p>
         </div>
       </div>
     </section>
@@ -151,7 +151,7 @@
           <li class="editorial-split">
             <h3>Act on tasks from your calendar</h3>
             <div>
-              <p>Open the linked OmniFocus task from its event. With Plus or Pro, you can configure <strong>Join</strong> to complete or reopen the task from Calendar.</p>
+              <p>Open the linked OmniFocus task from its event. In Free, configure <strong>Join</strong> to complete or reopen the task, or select its block and press <kbd>⌘⇧C</kbd> after enabling the shortcut.</p>
               <p><a href="#video-complete">Watch a task get completed</a></p>
             </div>
           </li>
@@ -301,7 +301,7 @@
             <figure class="demo-video" id="video-complete">
               <video controls playsinline preload="none" data-poster="assets/demos/04-calendar-join-completion-v26.jpg" src="assets/demos/04-calendar-join-completion-v26.mp4" aria-label="Complete a task from Calendar demo"></video>
               <figcaption>
-                Set Calendar’s <strong>Join</strong> action to complete or reopen a linked task. <span class="edition-badge edition-badge--plus">Plus</span>
+                Set Calendar’s <strong>Join</strong> action to complete or reopen a linked task. <span class="edition-badge edition-badge--free">Free</span>
                 <div class="demo-explanation" id="video-complete-explanation">
                   <strong class="demo-explanation-label">What OF Calendar Sync does</strong>
                   <ul>
@@ -491,7 +491,7 @@
             </table>
           </div>
           <p id="performance-method" class="meta">Median of five local runs per direction and batch size. Timing starts when sync runs and ends when the early update is confirmed. Full reconciliation continues afterward.</p>
-          <p class="meta">Tested with OmniFocus 4.10.2 and an On My Mac calendar. Calendar-to-OmniFocus updates require Plus or Pro.</p>
+          <p class="meta">Tested with OmniFocus 4.10.2 and an On My Mac calendar. Schedule changes from Calendar require Plus or Pro.</p>
         </div>
       </div>
     </section>
@@ -522,6 +522,7 @@
                     <li><a href="#video-plan">Sync planned tasks to one calendar</a>, manually or in the background.</li>
                     <li>Choose an OmniFocus folder, date range, and default block duration.</li>
                     <li><a href="#video-open">Open linked tasks from Calendar</a> and show their status with configurable title prefixes.</li>
+                    <li><a href="#video-complete">Complete or reopen linked tasks from Calendar</a> with a configurable <strong>Join</strong> action or the <kbd>⌘⇧C</kbd> shortcut.</li>
                     <li>Control Dock and menu bar visibility, launch at login, and review sync history and diagnostics.</li>
                   </ul>
                 </td>
@@ -536,7 +537,7 @@
                   <ul>
                     <li>Sync <a href="#video-move">Calendar moves</a> and <a href="#video-resize">duration changes</a> back to OmniFocus.</li>
                     <li><a href="#video-drag">Sync dragged blocks</a> to set Planned Date from the Calendar start time and match the block length to the task’s estimate.</li>
-                    <li><a href="#video-complete">Complete or reopen linked tasks from Calendar</a>.</li>
+                    <li>Append notes from linked Calendar events to the existing notes in OmniFocus on sync.</li>
                   </ul>
                 </td>
               </tr>
@@ -597,7 +598,7 @@
                   OF Calendar Sync<small class="meta"><br>Native Mac app</small>
                 </th>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Planned Date sets the start. Estimated Duration sets the length in Apple Calendar.</td>
-                <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>Plus and Pro sync moves and resizes of linked blocks back to OmniFocus. <small>In local tests, the median for one eligible edit was <a href="#performance">≈100 ms from sync start</a>.</small></td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>Free completes or reopens linked tasks. Plus and Pro sync moves and resizes, and append Calendar notes to the linked tasks. <small>In local tests, the median for one eligible schedule edit was <a href="#performance">≈100 ms from sync start</a>.</small></td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Press <kbd>⌘S</kbd> in OmniFocus (requires Accessibility access), use <strong>Sync Now</strong>, or choose <strong>Schedule &amp; Sync</strong> in the optional OmniFocus plug-in. <small>The app also checks both sides every 15 minutes by default while open. Sync triggered by Calendar change notifications is planned.</small></td>
               </tr>
               <tr role="row">
