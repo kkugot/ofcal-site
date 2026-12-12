@@ -411,12 +411,13 @@
             <figure class="demo-video" id="video-tags">
               <video controls playsinline preload="none" data-poster="assets/demos/08-tag-routing-v6.jpg" src="assets/demos/08-tag-routing-v6.mp4" aria-label="Route tasks by tag demo"></video>
               <figcaption>
-                Map tags to calendars. A task that matches multiple mappings can appear as linked blocks across calendars. <span class="edition-badge edition-badge--pro">Pro</span>
+                Sync one OmniFocus task to multiple calendars. Each matching tag mapping adds a linked block in its calendar. <span class="edition-badge edition-badge--pro">Pro</span>
                 <details class="demo-explanation" id="video-tags-explanation">
                   <summary>How it works</summary>
                   <ul>
-                    <li>Each matching tag adds a calendar.</li>
-                    <li>Creates linked blocks and syncs them through the OmniFocus task.</li>
+                    <li>Each selected destination gets one linked block, even if several tags point to it.</li>
+                    <li>Move or resize a block. On sync, OmniFocus saves the change, then the app updates the other copies.</li>
+                    <li>If two copies are moved to different times, Sync Review shows both times so you can choose which to keep.</li>
                   </ul>
                 </details>
               </figcaption>
@@ -685,7 +686,8 @@
               <p class="meta">Includes Plus and Pro updates while your subscription is active.</p>
             </div>
             <ul>
-              <li>Route tasks by <a href="#video-tags">tag</a> or <a href="#video-perspective">perspective</a> across calendars and sync linked copies.</li>
+              <li><a href="#video-tags">Sync one task to multiple calendars</a> with tags. Changes to a block sync through OmniFocus to its other copies.</li>
+              <li><a href="#video-perspective">Route tasks by perspective</a> to set their primary calendar.</li>
               <li><a href="#video-import">Add tasks from Calendar</a> by syncing new timed events to the OmniFocus Inbox.</li>
               <li><a href="#video-batch">Review and schedule several tasks in OmniFocus</a> with the Add to Calendar plug-in.</li>
               <li>Check for updates when an update feed is configured.</li>
