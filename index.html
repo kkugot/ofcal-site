@@ -1,18 +1,26 @@
 <!doctype html>
 <html lang="en" data-type="software">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RYRCZNMF3Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RYRCZNMF3Q');
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://ofcal.app/">
-  <meta name="description" content="Put planned OmniFocus tasks on your Apple Calendar. Create time blocks and complete linked tasks from Calendar with OF Calendar Sync for Mac.">
-  <title>OF Calendar Sync · OmniFocus tasks in Apple Calendar</title>
+  <meta name="description" content="OF Calendar Sync is a Mac development preview that turns planned OmniFocus tasks into Apple Calendar time blocks. See requirements and demos.">
+  <title>OmniFocus to Apple Calendar sync for Mac · OF Calendar Sync</title>
   <link rel="icon" href="assets/app-icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="OF Calendar Sync · OmniFocus tasks in Apple Calendar">
-  <meta property="og:description" content="Put planned OmniFocus tasks on your Apple Calendar. Create time blocks and complete linked tasks from Calendar with OF Calendar Sync for Mac.">
+  <meta property="og:title" content="OmniFocus to Apple Calendar sync for Mac · OF Calendar Sync">
+  <meta property="og:description" content="OF Calendar Sync is a Mac development preview that turns planned OmniFocus tasks into Apple Calendar time blocks. See requirements and demos.">
   <meta property="og:url" content="https://ofcal.app/">
   <meta property="og:image" content="https://ofcal.app/assets/demos/01-plan-tasks-v27.jpg">
   <meta property="og:image:alt" content="OmniFocus tasks alongside their time blocks in Apple Calendar">
@@ -44,13 +52,13 @@
       <div class="hero-layout wrap">
         <div class="hero-copy">
           <h1 id="headline">OmniFocus and Apple&nbsp;Calendar, in sync<span class="heading-dot">.</span></h1>
-          <p class="lead muted">See planned tasks beside your meetings. Complete them from Calendar and sync schedule changes back with Plus or Pro.</p>
+          <p class="lead muted">OF Calendar Sync turns planned OmniFocus tasks into time blocks in Apple Calendar. Complete linked tasks from Calendar, or sync schedule changes back with Plus or Pro.</p>
           <div class="hero-actions">
             <div class="hero-action-links">
               <a class="button" href="#demo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3-1.73l12 7a2 2 0 0 1 0 3.46l-12 7A2 2 0 0 1 5 19z"/></svg> Watch the demos</a>
               <a class="button button-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSet5AtRsbNUuZ5zBoy3HNWmf_7MpriKlzMW61gfJ4tucyVWFg/viewform">Join the waitlist</a>
             </div>
-            <p class="meta">Mac preview. Requires OmniFocus Pro 4.7 or later.</p>
+            <p class="meta">Native macOS app in preview. Requires OmniFocus Pro 4.7 or later.</p>
           </div>
         </div>
 
@@ -686,6 +694,7 @@
         </div>
         <p id="edition-requirements" class="narrow"><strong>Every edition, including Free, requires OmniFocus Pro 4.7 or later on Mac.</strong> A one-time OmniFocus Pro license or an active OmniFocus subscription qualifies.</p>
         <p class="meta narrow">Sync runs locally. The <kbd>⌘S</kbd> and <kbd>⌘⇧C</kbd> shortcuts require macOS Accessibility access.</p>
+        <p><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSet5AtRsbNUuZ5zBoy3HNWmf_7MpriKlzMW61gfJ4tucyVWFg/viewform">Join the waitlist</a></p>
         <p><a href="roadmap.html#planned-features">See planned features</a></p>
       </div>
     </section>
@@ -752,7 +761,7 @@
                 <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Updates begin when sync runs; an eligible schedule edit was confirmed in ≈100 ms in local tests. Start one with <strong>Sync Now</strong>, <kbd>⌘S</kbd> in OmniFocus (requires Accessibility access), or <strong>Schedule &amp; Sync</strong> in the optional OmniFocus plug-in. <small>While open, the app also checks both sides every 15 minutes by default. Sync triggered by Calendar change notifications is planned.</small></td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader"><a href="https://github.com/willjasen/omnifocus-tasks-to-calendar">willjasen's script</a><small class="meta"><br>AppleScript</small></th>
+                <th scope="row" role="rowheader"><img class="comparison-app-icon" src="assets/applescript-icon.png" width="40" height="40" alt=""><a href="https://github.com/willjasen/omnifocus-tasks-to-calendar">willjasen's script</a><small class="meta"><br>AppleScript</small></th>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Routes tagged tasks to Apple Calendar. Due Date or Planned Date sets the end of the block. <small><a href="https://raw.githubusercontent.com/willjasen/omnifocus-tasks-to-calendar/main/omnifocus_tasks_to_calendar.scpt">View source</a></small></td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>One-way export to Calendar in the reviewed source.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Manual or scheduled with launchd. <a href="https://github.com/willjasen/omnifocus-tasks-to-calendar/blob/main/omnifocus_tasks_to_calendar.plist">Included schedule</a> runs hourly.</td>
@@ -792,7 +801,7 @@
       <div class="wrap editorial-split">
         <div class="section-intro">
           <h2 id="requirements-heading">Requirements and availability<span class="heading-dot">.</span></h2>
-          <p class="muted">For Mac users with OmniFocus Pro. See the <a href="roadmap.html">roadmap</a> for release status.</p>
+          <p class="muted">OF Calendar Sync is a native macOS app. See the <a href="roadmap.html">roadmap</a> for release status.</p>
         </div>
         <div class="disclosure-list">
           <details open>
@@ -805,6 +814,18 @@
             <summary>Which tasks appear in Calendar?</summary>
             <div class="details-body">
               <p>Tasks with a direct Planned Date in your selected range get a calendar block. The default range is 14 days, including today. If a task has no estimate, the app uses your default duration.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can changes in Apple Calendar update OmniFocus?</summary>
+            <div class="details-body">
+              <p>Yes. In the Plus and Pro previews, move or resize a linked Calendar event and run sync to update the task's Planned Date or Estimated Duration in OmniFocus. All editions can complete or reopen a linked task from Calendar.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does sync require an account or cloud service?</summary>
+            <div class="details-body">
+              <p>OF Calendar Sync runs locally on your Mac and does not require an account or hosted sync service. It uses OmniFocus and the writable calendars you select in Apple Calendar.</p>
             </div>
           </details>
           <details>
@@ -842,6 +863,13 @@
       </div>
     </section>
 
+    <section class="section-space" aria-labelledby="waitlist-heading">
+      <div class="wrap stack">
+        <h2 id="waitlist-heading">Get notified when it’s ready<span class="heading-dot">.</span></h2>
+        <p class="muted">Join the waitlist for updates on OF Calendar Sync.</p>
+        <p><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSet5AtRsbNUuZ5zBoy3HNWmf_7MpriKlzMW61gfJ4tucyVWFg/viewform">Join the waitlist</a></p>
+      </div>
+    </section>
   </main>
 
   <footer>
