@@ -10,6 +10,10 @@
     else root.dataset.theme = preference;
   }
 
+  function isDark() {
+    return preference === 'dark' || (preference === 'system' && systemDark.matches);
+  }
+
   try {
     applyPreference(window.localStorage.getItem(storageKey));
   } catch {
@@ -17,12 +21,18 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const picker = document.getElementById('site-theme');
+    const toggle = document.getElementById('site-theme');
+    const icons = toggle.querySelectorAll('[data-theme-icon]');
     const pictures = document.querySelectorAll('.screenshot-frame picture');
 
     function refreshAppearance() {
-      picker.querySelector(`input[value="${preference}"]`).checked = true;
-      const dark = preference === 'dark' || (preference === 'system' && systemDark.matches);
+      const dark = isDark();
+      const nextTheme = dark ? 'light' : 'dark';
+      const label = 'Switch to ' + nextTheme + ' mode';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+      icons.forEach(icon => icon.toggleAttribute('hidden', icon.dataset.themeIcon !== nextTheme));
+
       pictures.forEach(picture => {
         const source = picture.querySelector('source');
         source.media = preference === 'system' ? '(prefers-color-scheme: dark)' : dark ? 'all' : 'not all';
@@ -30,8 +40,8 @@
       });
     }
 
-    picker.addEventListener('change', event => {
-      applyPreference(event.target.value);
+    toggle.addEventListener('click', () => {
+      applyPreference(isDark() ? 'light' : 'dark');
       try {
         window.localStorage.setItem(storageKey, preference);
       } catch {
@@ -46,6 +56,6 @@
       refreshAppearance();
     });
     refreshAppearance();
-    picker.hidden = false;
+    toggle.hidden = false;
   });
 })();

@@ -1,70 +1,77 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="canonical" href="https://ofcal.app/roadmap.html">
   <meta name="description" content="See which OF Calendar Sync workflows are shown in the preview and what remains before the first public release.">
   <title>Roadmap · OF Calendar Sync</title>
   <link rel="icon" href="assets/app-icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roadmap · OF Calendar Sync">
+  <meta property="og:description" content="See which OF Calendar Sync workflows are shown in the preview and what remains before the first public release.">
+  <meta property="og:url" content="https://ofcal.app/roadmap.html">
+  <meta property="og:image" content="https://ofcal.app/assets/demos/01-plan-tasks-v27.jpg">
+  <meta property="og:image:alt" content="OmniFocus tasks alongside their time blocks in Apple Calendar">
   <meta name="color-scheme" content="light dark">
-  <script src="assets/site-theme.js"></script>
-  <link rel="stylesheet" href="assets/site-type.css">
-  <link rel="stylesheet" href="assets/site.css?v=20261211.3">
+  <script src="assets/site-theme.js?v=20261212.3"></script>
+  <link rel="stylesheet" href="assets/site-type.css?v=20261212.1">
+  <link rel="stylesheet" href="assets/site.css?v=20261212.25">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap">
+      <a class="skip-link" href="#main">Skip to content</a>
       <a class="wordmark" href="index.html"><img src="assets/brand-wordmark.svg" width="163" height="32" alt="OF Calendar Sync"></a>
       <nav class="site-nav" aria-label="Site">
-        <a href="index.html#use-cases">Use cases</a>
         <a href="index.html#demo">Demos</a>
-        <a href="index.html#features">Features</a>
+        <a href="index.html#features">Editions</a>
         <a href="index.html#requirements">Requirements</a>
+        <a href="roadmap.html" aria-current="page">Roadmap</a>
       </nav>
-      <fieldset class="theme-picker" id="site-theme" aria-label="Site theme" hidden>
-        <label title="System theme">
-          <input type="radio" name="site-theme" value="system" aria-label="System theme" checked>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
-        </label>
-        <label title="Light theme">
-          <input type="radio" name="site-theme" value="light" aria-label="Light theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-        </label>
-        <label title="Dark theme">
-          <input type="radio" name="site-theme" value="dark" aria-label="Dark theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
-        </label>
-      </fieldset>
+      <button type="button" class="theme-toggle" id="site-theme" aria-label="Toggle color theme" hidden>
+        <svg class="icon" data-theme-icon="light" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="icon" data-theme-icon="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="roadmap-hero section-space" aria-labelledby="headline">
-      <div class="wrap">
-        <h1 id="headline">Roadmap.</h1>
-        <p class="lead muted">See what works in the development preview and what we’re checking before the first public release.</p>
-        <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time></p>
+    <section class="hero roadmap-hero calendar-ground section-space" data-enter aria-labelledby="headline">
+      <div class="wrap editorial-split">
+        <div class="roadmap-copy">
+          <p class="platform-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/></svg> Mac development preview</p>
+          <h1 id="headline">Roadmap<span class="heading-dot">.</span></h1>
+          <p class="lead">See which workflows are shown in the preview and what remains before a public Mac release.</p>
+          <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time></p>
+        </div>
+        <nav class="roadmap-jump" aria-label="On this page">
+          <a href="#preview-features"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11m-11 6h11m-11 6h11M3 6l1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></svg> <span>Shown in the preview</span> <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+          <a href="#planned-features"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10H4m12-7v4M8 3v4m2 14H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.5v2l1.5 1"/></svg> <span>Planned features</span> <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+          <a href="#release-heading"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4m0 1c3-4 6 0 9 0s4-2 7-2v10c-3 0-4 2-7 2s-6-4-9 0"/></svg> <span>Release status</span> <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+        </nav>
       </div>
     </section>
 
     <section id="preview-features" class="roadmap-section section-space" aria-labelledby="preview-heading">
       <div class="wrap editorial-split">
         <div class="section-intro">
-          <h2 id="preview-heading">Shown in the preview.</h2>
-          <p class="muted">Choose a workflow to watch its demo. Each badge shows the minimum planned edition. Pro includes Plus.</p>
+          <h2 id="preview-heading">Shown in the preview<span class="heading-dot">.</span></h2>
+          <p class="muted">Explore the preview workflows and watch their demos. Each badge shows the minimum planned edition. Pro includes Plus.</p>
           <p class="roadmap-link"><a href="index.html#features">Compare the editions</a></p>
         </div>
         <dl class="matrix">
           <div><dt><a href="index.html#video-plan">Create blocks from planned tasks</a></dt><dd><span class="edition-badge edition-badge--free">Free</span></dd></div>
+          <div><dt><a href="index.html#video-drag">Drag a task into Apple Calendar</a></dt><dd><span class="edition-badge edition-badge--free">Free</span></dd></div>
           <div><dt><a href="index.html#video-open">Open a task from Calendar</a></dt><dd><span class="edition-badge edition-badge--free">Free</span></dd></div>
           <div><dt><a href="index.html#video-complete">Complete or reopen a task</a></dt><dd><span class="edition-badge edition-badge--free">Free</span></dd></div>
           <div><dt><a href="index.html#video-move">Sync changes to a calendar block</a></dt><dd><span class="edition-badge edition-badge--plus">Plus</span></dd></div>
-          <div><dt><a href="index.html#video-drag">Set Planned Date and block length after dragging a task into Calendar</a></dt><dd><span class="edition-badge edition-badge--plus">Plus</span></dd></div>
+          <div><dt><a href="index.html#video-drag">Set Planned Date and resize a dragged block on sync</a></dt><dd><span class="edition-badge edition-badge--plus">Plus</span></dd></div>
           <div><dt><a href="index.html#video-batch">Plan selected OmniFocus tasks</a></dt><dd><span class="edition-badge edition-badge--pro">Pro</span></dd></div>
-          <div><dt><a href="index.html#video-import">Send a Calendar event to Inbox</a></dt><dd><span class="edition-badge edition-badge--pro">Pro</span></dd></div>
+          <div><dt><a href="index.html#video-import">Add task from Calendar</a></dt><dd><span class="edition-badge edition-badge--pro">Pro</span></dd></div>
           <div><dt>Route tasks by <a href="index.html#video-tags">tag</a> or <a href="index.html#video-perspective">perspective</a></dt><dd><span class="edition-badge edition-badge--pro">Pro</span></dd></div>
         </dl>
       </div>
@@ -73,8 +80,8 @@
     <section id="planned-features" class="roadmap-section section-space" aria-labelledby="planned-heading">
       <div class="wrap editorial-split">
         <div class="section-intro">
-          <h2 id="planned-heading">Planned features.</h2>
-          <p class="muted">Badges show the minimum edition planned for each feature.</p>
+          <h2 id="planned-heading">Planned features<span class="heading-dot">.</span></h2>
+          <p class="muted">These features are planned. Each badge shows the minimum intended edition.</p>
         </div>
         <dl class="matrix">
           <div><dt>Deadline markers and alerts for flagged tasks</dt><dd><span class="edition-badge edition-badge--free">Free</span></dd></div>
@@ -86,18 +93,18 @@
       </div>
     </section>
 
-    <section class="roadmap-section section-space" aria-labelledby="release-heading">
+    <section class="roadmap-section release-section calendar-ground section-space" aria-labelledby="release-heading">
       <div class="wrap editorial-split">
         <div class="section-intro">
-          <h2 id="release-heading">Release status.</h2>
-          <p class="muted">The public Mac download is pending.</p>
+          <h2 id="release-heading">Release status<span class="heading-dot">.</span></h2>
+          <p class="muted">The public Mac build is pending these checks.</p>
         </div>
         <div class="stack">
           <ul class="check-list">
             <li>Test setup, permissions, and upgrades on a clean Mac.</li>
-            <li>Verify that sync writes stay in the selected calendars and that recovery works after a failed sync.</li>
+            <li>Verify that sync changes stay in selected calendars and that the app can recover after a failed sync.</li>
             <li>Evaluate Apple Shortcuts for one-way sync with OmniFocus Standard.</li>
-            <li>Sign and notarize the Mac build and confirm the supported configurations.</li>
+            <li>Sign and notarize the Mac build, then confirm which configurations are supported.</li>
           </ul>
         </div>
       </div>
@@ -109,8 +116,8 @@
     <div class="wrap footer-inner">
       <section class="footer-author" aria-labelledby="author-heading">
         <h2 id="author-heading" class="footer-heading">About the author</h2>
-        <p>Kostia Kugot is a software engineer and engineering leader. He built OF Calendar Sync to put planned tasks and meetings in the same calendar.</p>
-        <p><a href="https://www.linkedin.com/in/kkugot/">Kostia on LinkedIn</a></p>
+        <p>I’m a software engineer and engineering leader. I built OF Calendar Sync to see planned tasks and meetings in the same calendar. More about me at <a href="https://kkugot.com/">kkugot.com</a>.</p>
+        <p><a href="https://www.linkedin.com/in/kkugot/">Follow me on LinkedIn</a></p>
       </section>
       <div>
         <h2 class="footer-heading" id="footer-links-heading">Project links</h2>
@@ -119,7 +126,10 @@
           <a href="index.html#screenshots">App screenshots</a>
           <a href="index.html#compare">Compare alternatives</a>
           <a href="index.html#requirements">Requirements</a>
-          <a href="https://github.com/kkugot/ofcal-site/issues/new/choose">Report an issue</a>
+          <div class="footer-feedback">
+            <a href="https://github.com/kkugot/ofcal-site/issues/new?template=bug_report.yml">Report an issue</a>
+            <a href="https://github.com/kkugot/ofcal-site/issues/new?template=feature_request.yml">Request a feature</a>
+          </div>
         </nav>
       </div>
       <div class="footer-roadmap">
@@ -129,5 +139,19 @@
       <p class="meta footer-status">OF Calendar Sync · Development preview</p>
     </div>
   </footer>
+<!-- Lucide interface icons, ISC License
+    Copyright (c) 2026 Lucide Icons and Contributors
+
+    Permission to use, copy, modify, and/or distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.-->
 </body>
 </html>
