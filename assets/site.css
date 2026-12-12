@@ -339,6 +339,11 @@ footer { border-block-start: 1px solid var(--line); }
   gap: var(--s-4);
   margin-block-start: var(--s-5);
 }
+.hero-action-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
 .hero-actions .meta { color: light-dark(#6c6673, #9d97a6); }
 .button {
   display: inline-flex;
@@ -355,6 +360,12 @@ footer { border-block-start: 1px solid var(--line); }
   text-decoration: none;
 }
 .button:hover { background: var(--accent-hover); }
+.button-secondary {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+.button-secondary:hover { background: var(--accent-tint); }
 .button .icon { inline-size: .95rem; block-size: .95rem; }
 
 .hero-sync {
