@@ -1,18 +1,22 @@
 <!doctype html>
 <html lang="en" data-type="software">
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RYRCZNMF3Q"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-RYRCZNMF3Q');
-  </script>
   <meta charset="utf-8">
+  <script>
+    if (location.hostname === 'ofcal.app' || location.hostname === 'www.ofcal.app') {
+      const analytics = document.createElement('script');
+      analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-RYRCZNMF3Q';
+      document.head.append(analytics);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-RYRCZNMF3Q');
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://ofcal.app/">
-  <meta name="description" content="Planned tasks become time blocks in your calendar.">
+  <meta name="description" content="Turn planned OmniFocus tasks into time blocks in Apple Calendar on your Mac. Open or complete linked tasks from Calendar.">
   <title>OmniFocus ↔ Apple Calendar · OF Calendar Sync</title>
   <link rel="icon" href="assets/app-icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
@@ -20,7 +24,7 @@
   <meta name="page-type" content="software">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OmniFocus ↔ Apple Calendar · OF Calendar Sync">
-  <meta property="og:description" content="Planned tasks become time blocks in your calendar.">
+  <meta property="og:description" content="Turn planned OmniFocus tasks into time blocks in Apple Calendar on your Mac. Open or complete linked tasks from Calendar.">
   <meta property="og:url" content="https://ofcal.app/">
   <meta property="og:image" content="https://ofcal.app/assets/link-preview-sync-hd.png">
   <meta property="og:image:type" content="image/png">
@@ -30,10 +34,9 @@
   <meta name="color-scheme" content="light dark">
   <script src="assets/site-theme.js?v=20261212.3"></script>
   <link rel="stylesheet" href="assets/site-type.css?v=20261212.1">
-  <link rel="stylesheet" href="assets/site.css?v=20261212.27">
+  <link rel="stylesheet" href="assets/site.css?v=20261216.2">
 </head>
 <body id="top">
-  <img src="assets/link-preview-sync-hd.png" width="1280" height="1280" alt="" hidden>
   <header class="masthead">
     <div class="wrap">
       <a class="skip-link" href="#main">Skip to content</a>
@@ -56,13 +59,13 @@
       <div class="hero-layout wrap">
         <div class="hero-copy">
           <h1 id="headline">OmniFocus and Apple&nbsp;Calendar, in sync<span class="heading-dot">.</span></h1>
-          <p class="lead muted">OF Calendar Sync turns planned OmniFocus tasks into time blocks in Apple Calendar. Complete linked tasks from Calendar, or sync schedule changes back with Plus or Pro.</p>
+          <p class="lead muted">Set a task’s Planned Date and Estimated Duration in OmniFocus. Sync for free to reserve that time in a calendar you choose.</p>
           <div class="hero-actions">
             <div class="hero-action-links">
-              <a class="button" href="#demo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3-1.73l12 7a2 2 0 0 1 0 3.46l-12 7A2 2 0 0 1 5 19z"/></svg> Watch the demos</a>
-              <a class="button button-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSet5AtRsbNUuZ5zBoy3HNWmf_7MpriKlzMW61gfJ4tucyVWFg/viewform">Join the waitlist</a>
+              <a class="button" href="#demo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3-1.73l12 7a2 2 0 0 1 0 3.46l-12 7A2 2 0 0 1 5 19z"/></svg> Watch demos</a>
+              <a class="waitlist-link" href="https://docs.google.com/forms/d/e/1FAIpQLSet5AtRsbNUuZ5zBoy3HNWmf_7MpriKlzMW61gfJ4tucyVWFg/viewform">Join the waitlist</a>
             </div>
-            <p class="meta">Development copy available on request; signed public release in preparation. Requires OmniFocus Pro 4.7 or later.</p>
+            <p class="meta">Mac development preview · OmniFocus&nbsp;Pro&nbsp;4.7+<br><a href="roadmap.html#release-heading">Request a preview copy</a></p>
           </div>
         </div>
 
@@ -218,7 +221,7 @@
       <div class="wrap editorial-split">
         <h2 id="free-heading">Core sync and completion are <em>free forever</em><span class="heading-dot">.</span></h2>
         <div>
-          <p>Free creates time blocks for planned OmniFocus tasks in <strong>one calendar</strong> you choose. Complete or reopen linked tasks from their Calendar events.</p>
+          <p>Choose <strong>one calendar</strong> for your tasks. Open, complete or reopen a task from its block. With Plus or Pro, moving or resizing the block updates OmniFocus on the next sync.</p>
           <p><a href="#features">Compare the planned editions</a>.</p>
         </div>
       </div>
@@ -227,16 +230,16 @@
     <section id="demo" class="demo-section section-space" aria-labelledby="demo-heading">
       <div class="wrap stack">
         <div class="demo-header">
-          <h2 id="demo-heading">Watch the workflows<span class="heading-dot">.</span></h2>
-          <p class="meta">Illustrated demos of implemented workflows. Each badge shows the minimum planned edition.</p>
+          <h2 id="demo-heading">See how it works<span class="heading-dot">.</span></h2>
+          <p class="meta">Illustrated demos show the minimum planned edition. <a href="#screenshots">Skip to app screenshots</a>.</p>
         </div>
 
         <div class="demo-navigation">
           <nav class="demo-nav" aria-label="Demo categories">
-            <a href="#demo-planning"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h6m-3-3v6"/></svg> <span>Plan time</span></a>
-            <a href="#demo-schedule"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10H4m12-7v4M8 3v4m2 14H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.5v2l1.5 1"/></svg> <span>Adjust time</span></a>
-            <a href="#demo-calendar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11m-11 6h11m-11 6h11M3 6l1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></svg> <span>In Calendar</span></a>
-            <a href="#demo-routing"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><path d="M9 18h6.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="4" r="2"/></svg> <span>Route tasks</span></a>
+            <a href="#demo-planning"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h6m-3-3v6"/></svg> <span>Plan<span class="demo-long"> time</span></span></a>
+            <a href="#demo-schedule"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10H4m12-7v4M8 3v4m2 14H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.5v2l1.5 1"/></svg> <span>Adjust<span class="demo-long"> time</span></span></a>
+            <a href="#demo-calendar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11m-11 6h11m-11 6h11M3 6l1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></svg> <span><span class="demo-long">In </span>Calendar</span></a>
+            <a href="#demo-routing"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><path d="M9 18h6.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="4" r="2"/></svg> <span>Route<span class="demo-long"> tasks</span></span></a>
           </nav>
         </div>
 
@@ -245,16 +248,16 @@
             <h3 id="demo-planning-heading">Plan time for tasks</h3>
             <p>Turn planned tasks into time blocks alongside your meetings.</p>
             <nav class="demo-tabs" aria-labelledby="demo-planning-heading" hidden>
-              <a id="tab-plan" href="#video-plan"><span>Set a Planned Date</span></a>
-              <a id="tab-drag" href="#video-drag"><span>Drag into Calendar</span></a>
-              <a id="tab-batch" href="#video-batch"><span>Plan several tasks</span></a>
+              <a id="tab-plan" data-compact="Set date" href="#video-plan"><span>Set a Planned Date</span></a>
+              <a id="tab-drag" data-compact="Drag task" href="#video-drag"><span>Drag into Calendar</span></a>
+              <a id="tab-batch" data-compact="Batch plan" href="#video-batch"><span>Plan several tasks</span></a>
             </nav>
           </div>
           <div>
             <figure class="demo-video" id="video-plan">
               <video controls playsinline preload="none" data-poster="assets/demos/01-plan-tasks-v27.jpg" src="assets/demos/01-plan-tasks-v27.mp4" aria-label="Set a Planned Date demo"></video>
               <figcaption>
-                Give a task a Planned Date and estimate in OmniFocus. Sync to create its block in your selected calendar. <span class="edition-badge edition-badge--free">Free</span>
+                For “Review the launch plan,” set a Planned Date of 10:00 and an Estimated Duration of 45 minutes. Sync to create a 10:00–10:45 block in your selected calendar. <span class="edition-badge edition-badge--free">Free</span>
                 <details class="demo-explanation" id="video-plan-explanation">
                   <summary>How it works</summary>
                   <ul>
@@ -300,8 +303,8 @@
             <h3 id="demo-schedule-heading">Adjust your schedule</h3>
             <p>Move a block or change its duration, then sync the update to OmniFocus.</p>
             <nav class="demo-tabs" aria-labelledby="demo-schedule-heading" hidden>
-              <a id="tab-move" href="#video-move"><span>Move a time block</span></a>
-              <a id="tab-resize" href="#video-resize"><span>Resize a time block</span></a>
+              <a id="tab-move" data-compact="Move" href="#video-move"><span>Move a time block</span></a>
+              <a id="tab-resize" data-compact="Resize" href="#video-resize"><span>Resize a time block</span></a>
             </nav>
           </div>
           <div>
@@ -340,9 +343,9 @@
             <h3 id="demo-calendar-heading">Work from Calendar</h3>
             <p>Open or complete a linked task, or capture a new one from your calendar.</p>
             <nav class="demo-tabs" aria-labelledby="demo-calendar-heading" hidden>
-              <a id="tab-open" href="#video-open"><span>Open a task</span></a>
-              <a id="tab-complete" href="#video-complete"><span>Complete a task</span></a>
-              <a id="tab-import" href="#video-import"><span>Add a task</span></a>
+              <a id="tab-open" data-compact="Open" href="#video-open"><span>Open a task</span></a>
+              <a id="tab-complete" data-compact="Complete" href="#video-complete"><span>Complete a task</span></a>
+              <a id="tab-import" data-compact="Add task" href="#video-import"><span>Add a task</span></a>
             </nav>
           </div>
           <div>
@@ -393,9 +396,9 @@
             <h3 id="demo-routing-heading">Route tasks to calendars</h3>
             <p>Choose a destination calendar based on an OmniFocus folder, tag, or perspective.</p>
             <nav class="demo-tabs" aria-labelledby="demo-routing-heading" hidden>
-              <a id="tab-folder" href="#video-folder"><span>Route by folder</span></a>
-              <a id="tab-tags" href="#video-tags"><span>Route by tag</span></a>
-              <a id="tab-perspective" href="#video-perspective"><span>Route by perspective</span></a>
+              <a id="tab-folder" data-compact="Folder" href="#video-folder"><span>Route by folder</span></a>
+              <a id="tab-tags" data-compact="Tag" href="#video-tags"><span>Route by tag</span></a>
+              <a id="tab-perspective" data-compact="Perspective" href="#video-perspective"><span>Route by perspective</span></a>
             </nav>
           </div>
           <div>
@@ -447,19 +450,18 @@
     <section id="screenshots" class="screenshots-section section-space" aria-labelledby="screenshots-heading">
       <div class="wrap stack">
         <h2 id="screenshots-heading">Inside the Mac app<span class="heading-dot">.</span></h2>
-        <p class="meta">Explore setup, the dashboard, and settings from the 0.15.1 preview. Select a screenshot to open it at full size.</p>
+        <p class="meta">Setup and settings from preview 0.15.1. Select an image to see it full size.</p>
         <div class="screenshot-gallery">
           <div class="screenshot-controls" hidden>
             <nav class="screenshot-navigation" aria-label="Screenshot navigation">
               <button type="button" class="screenshot-button" id="screenshot-previous">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
               </button>
+              <output id="screenshot-title" aria-live="polite" aria-atomic="true"></output>
               <button type="button" class="screenshot-button" id="screenshot-next">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-                <span id="screenshot-title"></span>
               </button>
             </nav>
-            <output class="screenshot-status" id="screenshot-status" aria-live="polite"></output>
             <div class="screenshot-description" id="screenshot-description"></div>
           </div>
           <div class="screenshot-slides stack">
@@ -634,10 +636,15 @@
       <div id="editions" class="wrap stack">
         <div class="comparison-header" id="pricing">
           <h2 id="editions-heading">Editions and pricing<span class="heading-dot">.</span></h2>
-          <p class="muted">Free covers the basics in one calendar. Plus adds changes from Calendar back to OmniFocus. Pro connects a more complex setup across calendars, folders, tags, and perspectives. Prices in USD and edition limits are planned for the public release.</p>
+          <p class="muted">Planned prices in USD for the public release. Every edition requires OmniFocus Pro 4.7 or later on Mac.</p>
         </div>
+        <nav class="edition-links" aria-label="Compare planned prices">
+          <a href="#features-free"><strong>Free</strong> One calendar <span>$0</span></a>
+          <a href="#features-plus"><strong>Plus</strong> Calendar edits <span>$36 once</span></a>
+          <a href="#features-pro"><strong>Pro</strong> Multiple calendars <span>$7/mo or $60/yr</span></a>
+        </nav>
         <div class="edition-grid" aria-describedby="edition-requirements">
-          <article class="edition-plan edition-plan--free" aria-labelledby="edition-free-heading">
+          <article class="edition-plan edition-plan--free" id="features-free" aria-labelledby="edition-free-heading">
             <div class="edition-plan-heading">
               <h3 id="edition-free-heading"><span class="edition-badge edition-badge--free">Free</span></h3>
               <p>One calendar</p>
@@ -652,6 +659,7 @@
               <li>Map <a href="#video-folder">OmniFocus folders</a> to your calendar. Choose a date range and a default block duration.</li>
               <li><a href="#video-open">Open linked tasks from Calendar</a> and show their status with configurable title prefixes.</li>
               <li><a href="#video-complete">Complete or reopen linked tasks from Calendar</a> with a configurable <strong>Join</strong> action or the <kbd>⌘⇧C</kbd> shortcut.</li>
+              <li>Check Sync Review for missing, moved, duplicate or conflicting blocks.</li>
               <li>Control Dock and menu bar visibility, launch at login, and review sync history and diagnostics.</li>
             </ul>
           </article>
@@ -670,14 +678,14 @@
               <li>Append notes from linked Calendar events to the existing notes in OmniFocus on sync.</li>
             </ul>
           </article>
-          <article class="edition-plan edition-plan--pro" aria-labelledby="edition-pro-heading">
+          <article class="edition-plan edition-plan--pro" id="features-pro" aria-labelledby="edition-pro-heading">
             <div class="edition-plan-heading">
               <h3 id="edition-pro-heading"><span class="edition-badge edition-badge--pro">Pro</span></h3>
               <p>Plus + multiple calendars</p>
             </div>
             <div class="edition-pricing">
               <fieldset class="pro-billing" aria-label="Pro billing period">
-                <div class="pro-rate">
+                <div class="pro-rate" aria-live="polite" aria-atomic="true">
                   <p class="edition-price billing-yearly" id="pro-yearly-rate"><strong>$60</strong> billed yearly</p>
                   <p class="edition-price billing-monthly" id="pro-monthly-rate"><strong>$7</strong> billed monthly</p>
                 </div>
@@ -699,7 +707,7 @@
           </article>
         </div>
         <p class="meta narrow">The development preview already supports folder and perspective mappings in all editions. The one-calendar limit and Pro-only perspective routing describe the planned release and are not yet enforced in preview builds.</p>
-        <p id="edition-requirements" class="narrow"><strong>Every edition, including Free, requires OmniFocus Pro 4.7 or later on Mac.</strong> A one-time OmniFocus Pro license or an active OmniFocus subscription qualifies.</p>
+        <p id="edition-requirements" class="narrow">A one-time OmniFocus Pro license or an active OmniFocus subscription qualifies.</p>
         <p class="meta narrow">Sync runs locally. The <kbd>⌘S</kbd> and <kbd>⌘⇧C</kbd> shortcuts require macOS Accessibility access.</p>
         <p><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSet5AtRsbNUuZ5zBoy3HNWmf_7MpriKlzMW61gfJ4tucyVWFg/viewform">Join the waitlist</a></p>
         <p><a href="roadmap.html#planned-features">See planned features</a></p>
@@ -708,7 +716,7 @@
 
     <section id="performance" class="section-space" aria-labelledby="performance-heading">
       <div class="wrap editorial-split">
-        <h2 id="performance-heading">How long does a sync update take?</h2>
+        <h2 id="performance-heading">How soon does a change appear?</h2>
         <div class="stack">
           <div class="table-region" role="region" aria-label="Sync timing results" tabindex="0">
             <table class="timing-table" aria-labelledby="performance-heading" aria-describedby="performance-method">
@@ -733,8 +741,8 @@
               </tbody>
             </table>
           </div>
-          <p id="performance-method" class="meta">Median of five local runs for each direction and batch size. Timing starts when sync begins and ends when the early update is confirmed. Full reconciliation continues afterward.</p>
-          <p class="meta">Tested with OmniFocus 4.10.2 and an On My Mac calendar. Schedule changes from Calendar require Plus or Pro.</p>
+          <p id="performance-method" class="meta">Timing starts when sync begins. Choose <strong>Sync Now</strong> or wait for the next background check. By default, the app checks every 15 minutes while open.</p>
+          <p class="meta">Median time to confirm the early update in five local runs per direction and batch size with OmniFocus 4.10.2 and an On My Mac calendar. Full reconciliation continues afterward. Schedule changes from Calendar require Plus or Pro.</p>
         </div>
       </div>
     </section>
@@ -742,10 +750,9 @@
     <section id="compare" class="comparison-section section-space" aria-labelledby="comparison">
       <div class="wrap stack">
         <div class="comparison-header">
-          <h2 id="comparison">There’s more than one way to get OmniFocus tasks onto your calendar<span class="heading-dot">.</span></h2>
-          <p class="muted">I’m not the first to work on this problem. You can use Apple Calendar, Fantastical, a shortcut, or a script. Each option works differently, so I’ve put them side by side below.</p>
-          <p class="muted">OF Calendar Sync’s Free edition puts planned tasks on your calendar and lets you complete or reopen them from Calendar. That may be all you need. If it is, you can use it for free and <a href="https://ko-fi.com/kkugot">support development on Ko-fi</a> if you’d like.</p>
-          <p class="muted">Want calendar changes to update OmniFocus too? Plus and Pro sync changes to a block’s time and duration back to the task.</p>
+          <h2 id="comparison">Compare alternatives<span class="heading-dot">.</span></h2>
+          <p class="muted narrow">Dragging a task into Calendar gives you a link back to OmniFocus. Compare which tools also keep the schedule up to date and let you complete tasks from Calendar.</p>
+          <p class="meta">OF Calendar Sync’s core features are free. You can <a href="https://ko-fi.com/kkugot">support development on Ko-fi</a>.</p>
         </div>
         <div class="table-region comparison-options">
           <table role="table" aria-labelledby="comparison" aria-describedby="timing-note">
@@ -760,39 +767,39 @@
             <tbody role="rowgroup">
               <tr role="row">
                 <th scope="row" role="rowheader">
-                  <img class="comparison-app-icon" src="assets/app-icon.png" width="40" height="40" alt="">
+                  <img loading="lazy" class="comparison-app-icon" src="assets/app-icon.png" width="40" height="40" alt="">
                   OF Calendar Sync<small class="meta"><br>Native Mac app</small>
                 </th>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Planned Date sets the start. Estimated Duration sets the length in Apple Calendar.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>Free completes or reopens linked tasks. Plus and Pro sync moves and resizes, and append Calendar notes to the linked tasks. <small>In local tests, the median for one eligible schedule edit was <a href="#performance">≈100 ms from sync start</a>.</small></td>
-                <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Updates begin when sync runs; an eligible schedule edit was confirmed in ≈100 ms in local tests. Start one with <strong>Sync Now</strong>, <kbd>⌘S</kbd> in OmniFocus (requires Accessibility access), or <strong>Schedule &amp; Sync</strong> in the optional OmniFocus plug-in. <small>While open, the app also checks both sides every 15 minutes by default. Sync triggered by Calendar change notifications is planned.</small></td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Run sync with <strong>Sync Now</strong>, <kbd>⌘S</kbd> in OmniFocus (requires Accessibility access), or <strong>Schedule &amp; Sync</strong> in the optional OmniFocus plug-in. <small>While open, the app also checks both sides every 15 minutes by default. Sync triggered by Calendar change notifications is planned.</small></td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader"><img class="comparison-app-icon" src="assets/applescript-icon.png" width="40" height="40" alt=""><a href="https://github.com/willjasen/omnifocus-tasks-to-calendar">willjasen's script</a><small class="meta"><br>AppleScript</small></th>
+                <th scope="row" role="rowheader"><img loading="lazy" class="comparison-app-icon" src="assets/applescript-icon.png" width="40" height="40" alt=""><a href="https://github.com/willjasen/omnifocus-tasks-to-calendar">willjasen's script</a><small class="meta"><br>AppleScript</small></th>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Routes tagged tasks to Apple Calendar. Due Date or Planned Date sets the end of the block. <small><a href="https://raw.githubusercontent.com/willjasen/omnifocus-tasks-to-calendar/main/omnifocus_tasks_to_calendar.scpt">View source</a></small></td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>One-way export to Calendar in the reviewed source.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Manual or scheduled with launchd. <a href="https://github.com/willjasen/omnifocus-tasks-to-calendar/blob/main/omnifocus_tasks_to_calendar.plist">Included schedule</a> runs hourly.</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader"><img class="comparison-app-icon" src="assets/shortcuts-icon.png" width="40" height="40" alt=""><a href="https://discourse.omnigroup.com/t/sync-calendar-by-planned-date/71288">Apple Shortcuts</a><small class="meta"><br>Community shortcut</small></th>
+                <th scope="row" role="rowheader"><img loading="lazy" class="comparison-app-icon" src="assets/shortcuts-icon.png" width="40" height="40" alt=""><a href="https://discourse.omnigroup.com/t/sync-calendar-by-planned-date/71288">Apple Shortcuts</a><small class="meta"><br>Community shortcut</small></th>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Creates Calendar blocks from OmniFocus Planned Date and Estimated Duration.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>One-way export in the published shortcut.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Run the shortcut.</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader"><img class="comparison-app-icon" src="assets/apple-calendar-icon.png" width="40" height="40" alt=""><a href="https://support.omnigroup.com/documentation/omnifocus/universal/4.3.3/en/the-outline/">Apple Calendar</a><small class="meta"><br>Built-in calendar app</small></th>
+                <th scope="row" role="rowheader"><img loading="lazy" class="comparison-app-icon" src="assets/apple-calendar-icon.png" width="40" height="40" alt=""><a href="https://support.omnigroup.com/documentation/omnifocus/universal/4.3.3/en/the-outline/">Apple Calendar</a><small class="meta"><br>Built-in calendar app</small></th>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Drag a task from OmniFocus to create an event with a link back to the task. Event duration may need adjusting manually. <small><a href="https://discourse.omnigroup.com/t/is-that-possible-to-show-task-lenght-in-calendar/31223">Community discussion</a></small></td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>The link opens the task in OmniFocus. Changes and completion do not automatically sync back.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Create each event manually; later task changes do not automatically update it.</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader"><img class="comparison-app-icon" src="assets/fantastical-icon.png" width="40" height="40" alt=""><a href="https://learnomnifocus.com/app/fantastical/">Fantastical</a><small class="meta"><br>Free version; <a href="https://flexibits.com/pricing?product=fantastical2">paid Premium available</a></small></th>
+                <th scope="row" role="rowheader"><img loading="lazy" class="comparison-app-icon" src="assets/fantastical-icon.png" width="40" height="40" alt=""><a href="https://learnomnifocus.com/app/fantastical/">Fantastical</a><small class="meta"><br>Free version; <a href="https://flexibits.com/pricing?product=fantastical2">paid Premium available</a></small></th>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Drag a task into Fantastical to create an event with a link to OmniFocus. Its Estimated Duration sets the event length when provided.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>The link opens the task in OmniFocus. Syncing event changes or completion back was not confirmed in the reviewed documentation.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Create each event manually. Automatic updates after creation were not confirmed.</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader"><img class="comparison-app-icon" src="assets/keyboard-maestro-icon.png" width="40" height="40" alt=""><a href="https://rosemaryorchard.com/blog/using-keyboard-maestro-to-create-an-always-up-to-date-task-calendar-from-my-omnifocus/">Keyboard Maestro</a><small class="meta"><br>Rosemary Orchard's macro</small></th>
+                <th scope="row" role="rowheader"><img loading="lazy" class="comparison-app-icon" src="assets/keyboard-maestro-icon.png" width="40" height="40" alt=""><a href="https://rosemaryorchard.com/blog/using-keyboard-maestro-to-create-an-always-up-to-date-task-calendar-from-my-omnifocus/">Keyboard Maestro</a><small class="meta"><br>Rosemary Orchard's macro</small></th>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Exports unfinished tasks with a Due Date to a dedicated Apple Calendar calendar.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>One-way export in the published macro.</td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Hourly in the published example. Schedule can be changed.</td>
@@ -808,13 +815,13 @@
       <div class="wrap editorial-split">
         <div class="section-intro">
           <h2 id="requirements-heading">Requirements and availability<span class="heading-dot">.</span></h2>
-          <p class="muted">OF Calendar Sync is a native macOS app. See the <a href="roadmap.html">roadmap</a> for release status.</p>
+          <p class="muted">The Mac app is in development preview. <a href="roadmap.html#release-heading">Check release status or request a copy</a>.</p>
         </div>
         <div class="disclosure-list">
           <details open>
             <summary>What do I need?</summary>
             <div class="details-body">
-              <p>You need a Mac, OmniFocus Pro 4.7 or later with Planned Dates enabled, and a writable calendar in Apple Calendar. Setup asks for Calendar and OmniFocus Automation permissions.</p>
+              <p>You need a Mac, OmniFocus Pro 4.7 or later with Planned Dates enabled, and a writable calendar in Apple Calendar. Setup asks for full Calendar access and permission to control OmniFocus. The app syncs only with the calendars you select.</p>
             </div>
           </details>
           <details>
@@ -851,7 +858,7 @@
           <details>
             <summary>Can I download it?</summary>
             <div class="details-body">
-              <p>A development copy is available on request. It is not signed with a Developer ID or notarized. <a href="https://www.linkedin.com/in/kkugot/">Request a copy</a> or see the <a href="roadmap.html#release-heading">public release checks</a>.</p>
+              <p>A development copy is available on request. It is not signed with a Developer ID or notarized. <a href="https://www.linkedin.com/in/kkugot/">Request a copy on LinkedIn</a> or see the <a href="roadmap.html#release-heading">public release checks</a>.</p>
             </div>
           </details>
           <details>
@@ -873,7 +880,7 @@
     <section class="section-space" aria-labelledby="waitlist-heading">
       <div class="wrap stack">
         <h2 id="waitlist-heading">Get notified when it’s ready<span class="heading-dot">.</span></h2>
-        <p class="muted">Join the waitlist for updates on OF Calendar Sync.</p>
+        <p class="muted">Use the Google form to sign up for release updates. To test the app sooner, <a href="roadmap.html#release-heading">request a preview copy</a>.</p>
         <p><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSet5AtRsbNUuZ5zBoy3HNWmf_7MpriKlzMW61gfJ4tucyVWFg/viewform">Join the waitlist</a></p>
       </div>
     </section>
@@ -909,7 +916,6 @@
 
   <script>
     const screenshotSlides = Array.from(document.querySelectorAll('.screenshot-slides figure'));
-    const screenshotStatus = document.getElementById('screenshot-status');
     const screenshotTitle = document.getElementById('screenshot-title');
     const previousScreenshot = document.getElementById('screenshot-previous');
     const nextScreenshot = document.getElementById('screenshot-next');
@@ -942,15 +948,19 @@
         else screenshotButtons[position].removeAttribute('aria-current');
       });
       const {slideTitle} = screenshotSlides[activeScreenshot].dataset;
-      const currentTitle = `${activeScreenshot + 1}. ${slideTitle}`;
-      screenshotTitle.textContent = currentTitle;
-      screenshotStatus.textContent = currentTitle;
+      screenshotTitle.textContent = `${activeScreenshot + 1} of ${screenshotSlides.length} · ${slideTitle}`;
       const previousTitle = screenshotSlides[(activeScreenshot - 1 + screenshotSlides.length) % screenshotSlides.length].dataset.slideTitle;
       const nextTitle = screenshotSlides[(activeScreenshot + 1) % screenshotSlides.length].dataset.slideTitle;
       previousScreenshot.setAttribute('aria-label', `Previous screenshot: ${previousTitle}`);
-      nextScreenshot.setAttribute('aria-label', `${currentTitle}. Next screenshot: ${nextTitle}`);
+      nextScreenshot.setAttribute('aria-label', `Next screenshot: ${nextTitle}`);
     }
 
+    document.querySelector('.screenshot-navigation').addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showScreenshot(activeScreenshot + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
     previousScreenshot.addEventListener('click', () => showScreenshot(activeScreenshot - 1));
     nextScreenshot.addEventListener('click', () => showScreenshot(activeScreenshot + 1));
     document.querySelector('.screenshot-slides').addEventListener('touchstart', event => {
@@ -1053,7 +1063,7 @@
         const area = example.getBoundingClientRect();
         const bounds = target.getBoundingClientRect();
         // The macOS arrow tip is at (3, 2.5) in its 20-by-25 viewBox.
-        const x = bounds.left + bounds.width / 2 - area.left - 3 + dx;
+        const x = Math.max(0, Math.min(area.width - cursor.clientWidth, bounds.left + bounds.width / 2 - area.left - 3 + dx));
         const y = bounds.top + bounds.height / 2 - area.top - 2.5 + dy;
         const landing = 'translate(' + x + 'px, ' + y + 'px)';
         const start = {transform: cursor.style.transform || landing, easing: 'ease-out'};
@@ -1068,6 +1078,17 @@
           finish
         ] : [start, finish];
         cursor.animate(frames, milliseconds);
+      }
+
+      // A paused cursor can still hold coordinates from a wider layout.
+      if ('ResizeObserver' in window) {
+        let width = example.clientWidth;
+        new ResizeObserver(() => {
+          if (width === example.clientWidth) return;
+          width = example.clientWidth;
+          cursor.getAnimations().forEach(animation => animation.cancel());
+          cursor.removeAttribute('style');
+        }).observe(example);
       }
 
       function setEndTime(value) {
@@ -1222,45 +1243,40 @@
       setupHeroSync(document.querySelector('.hero-sync'));
     }
 
-    const manuallyPaused = new WeakSet();
-    const intersections = new Map();
-    const autoplayThreshold = 0.6;
-    let resumeVideo;
-
-    function playDemo(video) {
-      if (document.hidden || video.closest('[hidden]')) return;
-      demoVideos.forEach(otherVideo => {
-        if (otherVideo !== video && !otherVideo.paused) otherVideo.pause();
-      });
-      video.play().catch(() => {
-        // The browser may block autoplay. The playback button remains available.
-      });
-    }
-
-    function canAutoplay({target, isIntersecting, intersectionRatio}) {
-      return isIntersecting && intersectionRatio >= autoplayThreshold
-        && !target.closest('[hidden]') && target.paused && !target.ended
-        && !manuallyPaused.has(target);
-    }
-
-    function autoplayDemo(entries) {
-      if (document.hidden || reducedMotion.matches) return;
-      const entry = entries.find(canAutoplay);
-      if (entry) playDemo(entry.target);
-    }
-
+    // Fetch stills on demand. Only native controls start or resume playback.
     const demoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const {target, isIntersecting} = entry;
-        intersections.set(target, entry);
-        if (isIntersecting && !target.closest('[hidden]')) {
-          loadPoster(target);
-        } else if (!target.paused) {
-          target.pause();
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) loadPoster(target);
+        else if (!target.paused && target !== document.pictureInPictureElement) target.pause();
+      }
+    }) : null;
+
+    for (const video of demoVideos) {
+      if (demoObserver) demoObserver.observe(video);
+      else loadPoster(video);
+      video.addEventListener('play', () => {
+        for (const other of demoVideos) {
+          if (other !== video && !other.paused) other.pause();
         }
       });
-      autoplayDemo(entries);
-    }, {threshold: [0, autoplayThreshold]}) : null;
+      video.addEventListener('error', () => {
+        const message = document.createElement('p');
+        message.className = 'meta';
+        message.setAttribute('role', 'status');
+        message.textContent = 'This video couldn’t load. The steps are below. ';
+        const link = document.createElement('a');
+        link.href = video.src;
+        link.textContent = 'Open the MP4';
+        message.append(link);
+        video.after(message);
+      }, {once: true});
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) return;
+      for (const video of demoVideos) {
+        if (!video.paused && video !== document.pictureInPictureElement) video.pause();
+      }
+    });
 
     const demoSection = document.getElementById('demo');
     const demoNavigation = document.querySelector('.demo-navigation');
@@ -1342,6 +1358,9 @@
       links.forEach((link, index) => {
         const panel = panels[index];
         const selected = index === selectedIndex;
+        const label = link.querySelector('span');
+        const text = useTabs ? link.dataset.compact : panel.querySelector('.demo-video-title').textContent;
+        if (label.textContent !== text) label.textContent = text;
         panel.hidden = useTabs && !selected;
         if (useTabs) {
           link.setAttribute('role', 'tab');
@@ -1474,61 +1493,6 @@
     WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
     ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
     OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. */
-    const playbackIcons = {
-      Play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />',
-      Pause: '<rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" />',
-      Replay: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />'
-    };
-
-    demoVideos.forEach(video => {
-      const frame = document.createElement('div');
-      frame.className = 'demo-video-frame';
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'demo-playback';
-      button.innerHTML = '<svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>';
-      const icon = button.firstElementChild;
-      const title = video.getAttribute('aria-label');
-
-      function updatePlaybackButton() {
-        const action = video.ended ? 'Replay' : video.paused ? 'Play' : 'Pause';
-        icon.innerHTML = playbackIcons[action];
-        button.setAttribute('aria-label', `${action} ${title}`);
-      }
-
-      button.addEventListener('click', () => {
-        if (video.paused || video.ended) {
-          manuallyPaused.delete(video);
-          playDemo(video);
-        } else {
-          manuallyPaused.add(video);
-          video.pause();
-        }
-      });
-      ['play', 'pause', 'ended'].forEach(event => video.addEventListener(event, updatePlaybackButton));
-      updatePlaybackButton();
-      video.before(frame);
-      frame.append(video, button);
-      video.controls = false;
-      video.muted = true;
-      demoObserver?.observe(video);
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        resumeVideo = demoVideos.find(video => !video.paused && !video.ended);
-        resumeVideo?.pause();
-        return;
-      }
-
-      if (!reducedMotion.matches && resumeVideo && intersections.get(resumeVideo)?.isIntersecting
-          && !resumeVideo.closest('[hidden]') && !manuallyPaused.has(resumeVideo)) {
-        playDemo(resumeVideo);
-      } else {
-        autoplayDemo(Array.from(intersections.values()));
-      }
-      resumeVideo = undefined;
-    });
   </script>
   <script>
     document.querySelectorAll('.comparison-options tbody tr').forEach((row, index) => {
