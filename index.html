@@ -716,33 +716,42 @@
 
     <section id="performance" class="section-space" aria-labelledby="performance-heading">
       <div class="wrap editorial-split">
-        <h2 id="performance-heading">How soon does a change appear?</h2>
+        <h2 id="performance-heading">How quickly do changes sync?</h2>
         <div class="stack">
+          <p id="performance-method">Median time from the start of sync until the destination app confirmed every change in the batch.</p>
           <div class="table-region" role="region" aria-label="Sync timing results" tabindex="0">
             <table class="timing-table" aria-labelledby="performance-heading" aria-describedby="performance-method">
               <thead>
                 <tr>
                   <th scope="col">Tasks</th>
-                  <th scope="col">OmniFocus to Calendar (ms)</th>
-                  <th scope="col">Calendar to OmniFocus (ms)</th>
+                  <th scope="col">To Calendar</th>
+                  <th scope="col">To OmniFocus</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">1 task</th>
-                  <td>≈500</td>
-                  <td>≈100</td>
+                  <td>148 ms</td>
+                  <td>136 ms</td>
                 </tr>
                 <tr>
                   <th scope="row">10 tasks</th>
-                  <td>≈750</td>
-                  <td>≈200</td>
+                  <td>292 ms</td>
+                  <td>311 ms</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p id="performance-method" class="meta">Timing starts when sync begins. Choose <strong>Sync Now</strong> or wait for the next background check. By default, the app checks every 15 minutes while open.</p>
-          <p class="meta">Median time to confirm the early update in five local runs per direction and batch size with OmniFocus 4.10.2 and an On My Mac calendar. Full reconciliation continues afterward. Schedule changes from Calendar require Plus or Pro.</p>
+          <p class="meta">The app then checks the rest of your tasks. Median time for the full sync ranged from 1.42 to 1.73 seconds across these tests.</p>
+          <details>
+            <summary>How we measured sync speed</summary>
+            <div class="details-body">
+              <p>We tested the Plus preview (0.17.2) on December 17, 2026, using an Apple silicon Mac, macOS 27.3, OmniFocus 4.10.2 and local On My Mac calendars. Each result is the median of 10 runs across two sessions.</p>
+              <p>For changes from OmniFocus, the app knew which tasks to update, as it does when you press <kbd>⌘S</kbd> with tasks selected. For changes from Calendar, we moved and resized existing blocks. Syncing those edits back requires Plus or Pro.</p>
+              <p>Moving 10 blocks without resizing took 205 ms. Resizing them without moving took 188 ms. When we changed both, individual runs ranged from 159 ms to 11.3 seconds.</p>
+              <p>Timing excludes the wait for sync to start and any iCloud delay. The app checks every 15 minutes by default while open. You can also choose <strong>Sync Now</strong>.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -771,7 +780,7 @@
                   OF Calendar Sync<small class="meta"><br>Native Mac app</small>
                 </th>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">How the block appears</span>Planned Date sets the start. Estimated Duration sets the length in Apple Calendar.</td>
-                <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>Free completes or reopens linked tasks. Plus and Pro sync moves and resizes, and append Calendar notes to the linked tasks. <small>In local tests, the median for one eligible schedule edit was <a href="#performance">≈100 ms from sync start</a>.</small></td>
+                <td role="cell"><span class="comparison-field" aria-hidden="true">Changes back to OmniFocus</span>Free completes or reopens linked tasks. Plus and Pro sync moves and resizes, and append Calendar notes to the linked tasks. <small>In local tests, OmniFocus confirmed a move and resize for one task in <a href="#performance">136 ms from sync start</a> (median).</small></td>
                 <td role="cell"><span class="comparison-field" aria-hidden="true">When it runs</span>Run sync with <strong>Sync Now</strong>, <kbd>⌘S</kbd> in OmniFocus (requires Accessibility access), or <strong>Schedule &amp; Sync</strong> in the optional OmniFocus plug-in. <small>While open, the app also checks both sides every 15 minutes by default. Sync triggered by Calendar change notifications is planned.</small></td>
               </tr>
               <tr role="row">
