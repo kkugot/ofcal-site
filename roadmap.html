@@ -16,7 +16,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://ofcal.app/roadmap.html">
-  <meta name="description" content="See what is built in OF Calendar Sync, what is planned, and what remains before the signed Mac release.">
+  <meta name="description" content="See what is built in OF Calendar Sync, the notarized Free release candidate, and progress on the Mac App Store version.">
   <title>Roadmap · OF Calendar Sync</title>
   <link rel="icon" href="assets/app-icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
@@ -57,8 +57,8 @@
         <div class="roadmap-copy">
           <p class="platform-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/></svg> Mac development preview</p>
           <h1 id="headline">Roadmap<span class="heading-dot">.</span></h1>
-          <p class="lead">Explore the 0.16.0 preview, planned features and the checks still needed for a signed Mac release.</p>
-          <p class="meta">Updated <time datetime="2026-12-16">December 16, 2026</time></p>
+          <p class="lead">See what’s in the preview, what’s planned, and the checks before public download.</p>
+          <p class="meta">Updated <time datetime="2026-12-30">December 30, 2026</time></p>
         </div>
         <nav class="roadmap-jump" aria-label="On this page">
           <a href="#preview-features"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11m-11 6h11m-11 6h11M3 6l1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></svg> <span>Already built</span> <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
@@ -111,16 +111,19 @@
       <div class="wrap editorial-split">
         <div class="section-intro">
           <h2 id="release-heading">Release status<span class="heading-dot">.</span></h2>
-          <p class="muted">A development copy is available on request. It is not signed with a Developer ID or notarized. Back up OmniFocus and use a separate calendar for testing.</p>
-          <p class="roadmap-link"><a href="https://www.linkedin.com/in/kkugot/">Request a copy on LinkedIn</a></p>
+          <p class="muted">The website release candidate is Free 0.23.0, build 75, for Apple silicon. It is signed with Developer ID, notarized by Apple, and has passed a local Gatekeeper check.</p>
+          <p class="roadmap-link"><a href="index.html#waitlist-heading">Get notified when Free is available</a></p>
         </div>
         <div class="stack">
-          <p>The first signed release is intended to include the features under Already built and in the <a href="index.html#pricing">edition comparison</a>. These checks remain before public distribution:</p>
+          <p>Developer ID identifies the publisher. Apple notarization checks the submitted build for malicious components and signing issues. The notarization ticket is attached to the candidate so Gatekeeper can verify it offline. <a href="https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution">About Apple notarization</a></p>
+          <p>Before opening public downloads, the candidate still needs these checks:</p>
           <ul class="check-list">
             <li>Test setup, permissions, and upgrades on a clean Mac.</li>
             <li>Verify that sync changes stay in selected calendars and that the app can recover after a failed sync.</li>
-            <li>Sign and notarize the Mac build, then confirm which configurations are supported.</li>
+            <li>Verify updates through the website update feed and confirm the supported Mac configurations.</li>
           </ul>
+          <h3 id="app-store">Mac App Store</h3>
+          <p>A Mac App Store version is in development. Initial sandbox tests covered Free export to Calendar and moving a linked block back to OmniFocus in Plus. Purchase transfer between the website and the Mac App Store is not supported. <a href="licenses.html#stores">See license details</a>.</p>
         </div>
       </div>
     </section>
